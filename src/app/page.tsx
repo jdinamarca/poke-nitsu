@@ -93,7 +93,7 @@ function Binder({ items, selected }: { items: Item[]; selected: Item[] }) {
               number={variant.number}
               title={variant.title}
               language={printing.language}
-              imageUrl={printing.imageUrl}
+              images={printing.images}
               otherLanguages={ownedLanguages.filter((l) => l !== printing.language)}
             />
           ))}

@@ -3,13 +3,15 @@ import { displayName, variantTitle } from "@/catalog/labels";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 import type { Region } from "@/db/schema";
+import { type CardImageSource, imageCandidates } from "@/images/candidates";
 import { listLocalImages, localImageUrl } from "@/images/local";
 
 export type Printing = {
   id: number;
   language: string;
   name: string | null;
-  imageUrl: string | null;
+  /** La de este idioma y, por si falta o no carga, la de otro. */
+  images: CardImageSource[];
   quantity: number;
 };
 
@@ -55,6 +57,14 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
     .orderBy(asc(s.sets.releaseDate), asc(s.sets.id), asc(s.cards.id), asc(s.variants.id));
 
   const images = await listLocalImages();
+  const imagesByCard = new Map<number, Map<string, string | null>>();
+  for (const { edition, set, number } of rows) {
+    const { cardId, language } = edition;
+    const byLanguage = imagesByCard.get(cardId) ?? new Map<string, string | null>();
+    const own = localImageUrl(images, { region: set.region, setCode: set.code, number, language });
+    imagesByCard.set(cardId, byLanguage.set(language, own ?? edition.imageUrl));
+  }
+
   const variants = new Map<number, CatalogVariant>();
   for (const row of rows) {
     let variant = variants.get(row.variant.id);
@@ -80,13 +90,13 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       id: row.printingId,
       language: row.edition.language,
       name: row.edition.name,
-      imageUrl:
-        localImageUrl(images, {
-          region: row.set.region,
-          setCode: row.set.code,
-          number: row.number,
-          language: row.edition.language,
-        }) ?? row.edition.imageUrl,
+      images: imageCandidates(
+        Array.from(imagesByCard.get(row.variant.cardId)!, ([language, imageUrl]) => ({
+          language,
+          imageUrl,
+        })),
+        row.edition.language,
+      ),
       quantity: row.quantity ?? 0,
     });
   }

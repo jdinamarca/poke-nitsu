@@ -2,6 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, expect, it } from "vitest";
+import { imageCandidates } from "@/images/candidates";
 import { listLocalImages, localImageUrl } from "@/images/local";
 
 let dir: string;
@@ -25,4 +26,16 @@ it("asocia cada archivo con su región, expansión, número e idioma", async () 
 
 it("funciona sin la carpeta", async () => {
   expect((await listLocalImages(path.join(dir, "no-existe"))).size).toBe(0);
+});
+
+it("propone la imagen del idioma pedido y después la de otro", () => {
+  const editions = [
+    { language: "it", imageUrl: "it" },
+    { language: "de", imageUrl: null },
+    { language: "en", imageUrl: "en" },
+    { language: "fr", imageUrl: "fr" },
+  ];
+  const languages = (code: string) => imageCandidates(editions, code).map((i) => i.language);
+  expect(languages("it")).toEqual(["it", "en"]);
+  expect(languages("de")).toEqual(["en", "fr"]);
 });

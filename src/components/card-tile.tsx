@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { languageLabel } from "@/catalog/labels";
+import type { CardImageSource } from "@/images/candidates";
 import { CardImage } from "./card-image";
 import { ErrorText, QuantityControl, useQuantity } from "./quantity-control";
 
@@ -14,7 +15,7 @@ type Props = {
   number: string;
   title: string;
   language: string;
-  imageUrl: string | null;
+  images: CardImageSource[];
   /** Idiomas, distintos del mostrado, en los que ya la tengo. */
   otherLanguages: string[];
 };
@@ -26,14 +27,14 @@ export function CardTile(props: Props) {
   return (
     <li className="flex flex-col">
       <Link href={`/carta/${props.cardId}`} className="group rounded-md">
-        <div className="pocket" data-owned={owned || !props.imageUrl}>
-          <CardImage
-            imageUrl={props.imageUrl}
-            name={props.name}
-            setName={props.setName}
-            number={props.number}
-          />
-        </div>
+        <CardImage
+          images={props.images}
+          language={props.language}
+          name={props.name}
+          setName={props.setName}
+          number={props.number}
+          missing={!owned}
+        />
         <p className="mt-2 text-sm leading-snug font-semibold group-hover:underline">
           {props.name} <span className="tabular-nums">{props.number}</span>
         </p>
