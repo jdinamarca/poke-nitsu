@@ -78,7 +78,7 @@ la lista de otra web, no lo publiques.
 La app muestra las imágenes de TCGdex. Para completar o reemplazar una, guarda el archivo en
 `data/private/images/` (git lo ignora) y recarga la página. El nombre indica a qué carta
 corresponde: `region.expansión_número.idioma`, por ejemplo `japan.SM12_74.ja.png`. Usa los
-mismos códigos que el CSV, con el número sin ceros a la izquierda. Sirve PNG, JPG o WebP.
+mismos códigos que el CSV, con el número sin ceros a la izquierda. Sirve PNG, JPG, WebP o AVIF.
 
 ## Respaldo
 

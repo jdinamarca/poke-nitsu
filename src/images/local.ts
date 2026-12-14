@@ -10,6 +10,7 @@ export const IMAGE_TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".avif": "image/avif",
 };
 
 type Edition = { region: Region; setCode: string; number: string; language: string };
