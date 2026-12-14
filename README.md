@@ -73,6 +73,13 @@ Para resolver una diferencia de `catalog:diff`, agrega al CSV la variante de TCG
 **Privacidad:** guarda tu CSV en `data/private/`, que git ignora. Si lo armaste a partir de
 la lista de otra web, no lo publiques.
 
+## Imágenes propias
+
+La app muestra las imágenes de TCGdex. Para completar o reemplazar una, guarda el archivo en
+`data/private/images/` (git lo ignora) y recarga la página. El nombre indica a qué carta
+corresponde: `region.expansión_número.idioma`, por ejemplo `japan.SM12_74.ja.png`. Usa los
+mismos códigos que el CSV, con el número sin ceros a la izquierda. Sirve PNG, JPG o WebP.
+
 ## Respaldo
 
 ```bash

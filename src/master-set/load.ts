@@ -3,6 +3,7 @@ import { displayName, variantTitle } from "@/catalog/labels";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 import type { Region } from "@/db/schema";
+import { listLocalImages, localImageUrl } from "@/images/local";
 
 export type Printing = {
   id: number;
@@ -53,6 +54,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
     )
     .orderBy(asc(s.sets.releaseDate), asc(s.sets.id), asc(s.cards.id), asc(s.variants.id));
 
+  const images = await listLocalImages();
   const variants = new Map<number, CatalogVariant>();
   for (const row of rows) {
     let variant = variants.get(row.variant.id);
@@ -78,7 +80,13 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       id: row.printingId,
       language: row.edition.language,
       name: row.edition.name,
-      imageUrl: row.edition.imageUrl,
+      imageUrl:
+        localImageUrl(images, {
+          region: row.set.region,
+          setCode: row.set.code,
+          number: row.number,
+          language: row.edition.language,
+        }) ?? row.edition.imageUrl,
       quantity: row.quantity ?? 0,
     });
   }

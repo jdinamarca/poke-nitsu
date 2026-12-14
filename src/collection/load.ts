@@ -3,6 +3,7 @@ import { displayName, variantTitle } from "@/catalog/labels";
 import { LANGUAGES } from "@/catalog/tcgdex/languages";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
+import { listLocalImages, localImageUrl } from "@/images/local";
 
 const languageRank = (code: string) => LANGUAGES.findIndex((l) => l.code === code);
 
@@ -16,9 +17,21 @@ export async function loadCard(db: Db, cardId: number) {
     .where(eq(s.cards.id, cardId));
   if (!row) return null;
 
+  const images = await listLocalImages();
   const editions = (
     await db.select().from(s.cardEditions).where(eq(s.cardEditions.cardId, cardId))
-  ).sort((a, b) => languageRank(a.language) - languageRank(b.language));
+  )
+    .map((edition) => ({
+      ...edition,
+      imageUrl:
+        localImageUrl(images, {
+          region: row.set.region,
+          setCode: row.set.code,
+          number: row.card.number,
+          language: edition.language,
+        }) ?? edition.imageUrl,
+    }))
+    .sort((a, b) => languageRank(a.language) - languageRank(b.language));
   const variants = await db
     .select()
     .from(s.variants)

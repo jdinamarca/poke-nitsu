@@ -24,11 +24,12 @@ export function CardImage({ imageUrl, name, setName, number, quality = "low" }: 
   }
   return (
     <Image
-      src={`${imageUrl}/${quality}.webp`}
+      // Las propias son un archivo; TCGdex espera además la calidad.
+      src={imageUrl.startsWith("/") ? imageUrl : `${imageUrl}/${quality}.webp`}
       alt={`${name}, ${setName} ${number}`}
       width={quality === "low" ? 245 : 600}
       height={quality === "low" ? 337 : 825}
-      // TCGdex ya entrega la imagen en el tamaño pedido.
+      // TCGdex ya entrega el tamaño pedido y las propias se leen de este equipo.
       unoptimized
       loading={quality === "low" ? "lazy" : "eager"}
       className="aspect-[63/88] w-full rounded-[4.5%/3.2%] bg-muted object-cover"
