@@ -56,5 +56,5 @@
 
 ## 8. Verificación integral
 
-- [ ] 8.1 Recorrer en el navegador, en tamaño de escritorio y de celular: filtrar, marcar, cambiar de master set, agregar una variante a mano y recargar; verificar que los datos y el progreso coinciden con la base
-- [ ] 8.2 Ejecutar `pnpm lint`, `pnpm test` y `pnpm build`; verificar que terminan sin errores
+- [x] 8.1 Recorrer en el navegador, en tamaño de escritorio y de celular: filtrar, marcar, cambiar de master set, agregar una variante a mano y recargar; verificar que los datos y el progreso coinciden con la base
+- [x] 8.2 Ejecutar `pnpm lint`, `pnpm test` y `pnpm build`; verificar que terminan sin errores
