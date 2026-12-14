@@ -1,0 +1,89 @@
+# poke-nitsu
+
+App web personal para registrar el master set de Eevee (Pokémon TCG). Funciona solo en
+este equipo: no tiene inicio de sesión y no debe exponerse a la red.
+
+La planificación está en `openspec/`.
+
+## Instalación
+
+Requiere Node.js 22.20 o superior, pnpm y Docker.
+
+```bash
+pnpm install
+docker compose up -d --wait   # Postgres en 127.0.0.1:5433
+pnpm db:migrate
+pnpm catalog:import           # cerca de un minuto
+pnpm dev                      # http://127.0.0.1:3000
+```
+
+No hace falta configurar nada. Para usar otra base, define las variables de `.env.example`
+en tu terminal.
+
+## Catálogo
+
+Hay tres orígenes. Cuando se contradicen manda el de mayor prioridad, sin importar el orden
+en que se importen:
+
+1. **Manual:** lo que corrijas tú.
+2. **CSV:** un archivo tuyo que completa lo que falta.
+3. **TCGdex:** la base, desde su API pública.
+
+Repetir una importación no duplica cartas, no borra nada y no cambia tus copias ni tus
+exclusiones. Si algo falla, el catálogo queda como estaba.
+
+| Comando | Qué hace |
+|---|---|
+| `pnpm catalog:import` | Importa desde TCGdex |
+| `pnpm catalog:import-csv <archivo>` | Importa un CSV |
+| `pnpm catalog:diff` | Muestra en qué cartas difieren TCGdex y el CSV |
+
+### Formato del CSV
+
+Una fila por variante. `data/catalog-template.csv` es un ejemplo con datos inventados.
+
+| Columna | Valor |
+|---|---|
+| `region` | `international`, `japan` o `china` (chino simplificado) |
+| `series_code`, `series_name`, `set_code`, `set_name` | Usa el código de TCGdex si la expansión existe allí |
+| `release_date` | `AAAA-MM-DD` o vacío |
+| `number` | `037/048` y `37` son equivalentes |
+| `card_name` | Se aplica a todos los idiomas de la fila; vacío conserva el de TCGdex |
+| `languages` | Separados por `\|`: `en\|es` |
+| `type` | `normal`, `reverse` o `holo` |
+| `size` | `standard` (o vacío) o `jumbo` |
+| `subtype`, `foil`, `detail` | Opcionales. `foil` es el patrón: `pokeball`, `masterball`, `cosmos`… |
+| `stamps`, `stickers` | Opcionales, separados por `\|` |
+| `ereader_code` | Opcional |
+| `misprint` | `yes` si es un error de impresión; no cuenta salvo que `counts` sea `yes` |
+| `counts` | `no` para que la variante no cuente en los master sets |
+
+Para resolver una diferencia de `catalog:diff`, agrega al CSV la variante de TCGdex: con
+`counts` en `no` si sobra, o vacío si es correcta.
+
+**Privacidad:** guarda tu CSV en `data/private/`, que git ignora. Si lo armaste a partir de
+la lista de otra web, no lo publiques.
+
+## Respaldo
+
+```bash
+mkdir -p backups
+docker compose exec -T db pg_dump -U poke -Fc poke_nitsu > backups/poke_nitsu.dump
+```
+
+Para restaurarlo, reemplazando la base actual:
+
+```bash
+docker compose exec -T db pg_restore -U poke -d poke_nitsu --clean --if-exists < backups/poke_nitsu.dump
+```
+
+`docker compose down -v` borra la base. Sin `-v`, los datos se conservan.
+
+## Desarrollo
+
+```bash
+pnpm test        # usa poke_nitsu_test y la vacía
+pnpm typecheck
+pnpm lint
+pnpm build
+```

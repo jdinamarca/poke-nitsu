@@ -1,0 +1,20 @@
+name: poke-nitsu
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: poke
+      POSTGRES_PASSWORD: poke
+      POSTGRES_DB: poke_nitsu
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U poke -d poke_nitsu_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  db-data:

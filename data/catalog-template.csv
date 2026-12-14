@@ -1,0 +1,7 @@
+region,series_code,series_name,set_code,set_name,release_date,number,card_name,languages,type,size,subtype,foil,stamps,stickers,ereader_code,detail,misprint,counts
+international,demo,Serie de ejemplo,demo1,Expansión de ejemplo,2020-01-31,001/010,Eevee,en|es,normal,,,,,,,,,
+international,demo,Serie de ejemplo,demo1,Expansión de ejemplo,2020-01-31,001/010,Eevee,en,reverse,,,pokeball,,,,,,
+international,demo,Serie de ejemplo,demo1,Expansión de ejemplo,2020-01-31,002/010,Eevee,en,normal,,,,,,,,,no
+international,demo,Serie de ejemplo,demo1,Expansión de ejemplo,2020-01-31,002/010,Eevee,en,normal,,,,,,AAA-BBB-001,,,
+international,demo,Serie de ejemplo,demo1,Expansión de ejemplo,2020-01-31,002/010,Eevee,en,normal,,,,1st-edition,,,,yes,
+japan,demo-j,Serie japonesa de ejemplo,demo1j,Expansión japonesa de ejemplo,,3,イーブイ,ja,holo,jumbo,,,,tienda,,,,

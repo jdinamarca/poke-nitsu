@@ -1,0 +1,1583 @@
+{
+ "en/cards/swsh7-125": {
+  "id": "swsh7-125",
+  "localId": "125",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/en/swsh/swsh7/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "swsh7",
+   "name": "Evolving Skies"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "en/sets/swsh7": {
+  "id": "swsh7",
+  "name": "Evolving Skies",
+  "releaseDate": "2021-08-27",
+  "serie": {
+   "id": "swsh",
+   "name": "Sword & Shield"
+  }
+ },
+ "en/cards/sv03.5-133": {
+  "id": "sv03.5-133",
+  "localId": "133",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/en/sv/sv03.5/133",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "sv03.5",
+   "name": "151"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   },
+   {
+    "type": "normal",
+    "size": "standard",
+    "stamp": [
+     "pokemon-together"
+    ],
+    "variantId": "15i9grynje1x3z7wbc55wmlzcvxpeawg"
+   },
+   {
+    "type": "normal",
+    "size": "standard",
+    "stamp": [
+     "snowflake"
+    ],
+    "variantId": "3a83wf50tz03efzvidn9umu5s"
+   }
+  ]
+ },
+ "en/sets/sv03.5": {
+  "id": "sv03.5",
+  "name": "151",
+  "releaseDate": "2023-09-22",
+  "serie": {
+   "id": "sv",
+   "name": "Scarlet & Violet"
+  }
+ },
+ "en/cards/me06-078": {
+  "id": "me06-078",
+  "localId": "078",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/en/me/me06/078",
+  "set": {
+   "id": "me06",
+   "name": "Delta Reign"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "en/sets/me06": {
+  "id": "me06",
+  "name": "Delta Reign",
+  "releaseDate": "2026-11-06",
+  "serie": {
+   "id": "me",
+   "name": "Mega Evolution"
+  }
+ },
+ "en/cards/A1-206": {
+  "id": "A1-206",
+  "localId": "206",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/en/tcgp/A1/206",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "A1",
+   "name": "Genetic Apex"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "en/sets/A1": {
+  "id": "A1",
+  "name": "Genetic Apex",
+  "releaseDate": "2024-10-30",
+  "serie": {
+   "id": "tcgp",
+   "name": "Pokémon TCG Pocket"
+  }
+ },
+ "en/cards/sm9-120": {
+  "id": "sm9-120",
+  "localId": "120",
+  "name": "Eevee & Snorlax GX",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/en/sm/sm9/120",
+  "dexId": [
+   133,
+   143
+  ],
+  "set": {
+   "id": "sm9",
+   "name": "Team Up"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "en/sets/sm9": {
+  "id": "sm9",
+  "name": "Team Up",
+  "releaseDate": "2019-01-31",
+  "serie": {
+   "id": "sm",
+   "name": "Sun & Moon"
+  }
+ },
+ "en/cards/me06-114": {
+  "id": "me06-114",
+  "localId": "114",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/en/me/me06/114",
+  "set": {
+   "id": "me06",
+   "name": "Delta Reign"
+  },
+  "variants_detailed": [
+   {
+    "type": "holo",
+    "size": "standard",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "en/cards/A3b-066": {
+  "id": "A3b-066",
+  "localId": "066",
+  "name": "Eevee Bag",
+  "category": "Trainer",
+  "image": "https://assets.tcgdex.net/en/tcgp/A3b/066",
+  "set": {
+   "id": "A3b",
+   "name": "Eevee Grove"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "en/sets/A3b": {
+  "id": "A3b",
+  "name": "Eevee Grove",
+  "releaseDate": "2025-06-26",
+  "serie": {
+   "id": "tcgp",
+   "name": "Pokémon TCG Pocket"
+  }
+ },
+ "es/cards/swsh7-125": {
+  "id": "swsh7-125",
+  "localId": "125",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/es/swsh/swsh7/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "swsh7",
+   "name": "Cielos Evolutivos"
+  },
+  "variants_detailed": [
+   {
+    "type": "básico",
+    "size": "estándar",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reversa",
+    "size": "estándar",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "es/sets/swsh7": {
+  "id": "swsh7",
+  "name": "Cielos Evolutivos",
+  "releaseDate": "2021-08-27",
+  "serie": {
+   "id": "swsh",
+   "name": "Espada y Escudo"
+  }
+ },
+ "es/cards/sv03.5-133": {
+  "id": "sv03.5-133",
+  "localId": "133",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/es/sv/sv03.5/133",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "sv03.5",
+   "name": "151"
+  },
+  "variants_detailed": [
+   {
+    "type": "básico",
+    "size": "estándar",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reversa",
+    "size": "estándar",
+    "variantId": "cm4kqul3x1bwlz1f"
+   },
+   {
+    "type": "básico",
+    "size": "estándar",
+    "stamp": [
+     "pokemon-together"
+    ],
+    "variantId": "15i9grynje1x3z7wbc55wmlzcvxpeawg"
+   },
+   {
+    "type": "básico",
+    "size": "estándar",
+    "stamp": [
+     "snowflake"
+    ],
+    "variantId": "3a83wf50tz03efzvidn9umu5s"
+   }
+  ]
+ },
+ "es/sets/sv03.5": {
+  "id": "sv03.5",
+  "name": "151",
+  "releaseDate": "2023-09-22",
+  "serie": {
+   "id": "sv",
+   "name": "Escarlata y Púrpura"
+  }
+ },
+ "es/cards/me06-078": {
+  "id": "me06-078",
+  "localId": "078",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/es/me/me06/078",
+  "set": {
+   "id": "me06",
+   "name": "Dominio Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "básico",
+    "size": "estándar",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reversa",
+    "size": "estándar",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "es/sets/me06": {
+  "id": "me06",
+  "name": "Dominio Delta",
+  "releaseDate": "2026-11-06",
+  "serie": {
+   "id": "me",
+   "name": "Megaevolución"
+  }
+ },
+ "es/cards/A1-206": {
+  "id": "A1-206",
+  "localId": "206",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/es/tcgp/A1/206",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "A1",
+   "name": "Genes Formidables"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "estándar",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "es/sets/A1": {
+  "id": "A1",
+  "name": "Genes Formidables",
+  "releaseDate": "2024-10-30",
+  "serie": {
+   "id": "tcgp",
+   "name": "Juego de Cartas Coleccionables Pokémon Pocket"
+  }
+ },
+ "es/cards/sm9-120": {
+  "id": "sm9-120",
+  "localId": "120",
+  "name": "Eevee y Snorlax GX",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/es/sm/sm9/120",
+  "dexId": [
+   133,
+   143
+  ],
+  "set": {
+   "id": "sm9",
+   "name": "Union de Aliados"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "estándar",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "es/sets/sm9": {
+  "id": "sm9",
+  "name": "Union de Aliados",
+  "releaseDate": "2019-01-31",
+  "serie": {
+   "id": "sm",
+   "name": "Sol y Luna"
+  }
+ },
+ "es/cards/me06-114": {
+  "id": "me06-114",
+  "localId": "114",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/es/me/me06/114",
+  "set": {
+   "id": "me06",
+   "name": "Dominio Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "holo",
+    "size": "estándar",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "es-mx/cards/me06-078": {
+  "id": "me06-078",
+  "localId": "078",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/es-mx/me/me06/078",
+  "set": {
+   "id": "me06",
+   "name": "Dominio Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "es-mx/sets/me06": {
+  "id": "me06",
+  "name": "Dominio Delta",
+  "releaseDate": "2026-11-06",
+  "serie": {
+   "id": "me",
+   "name": "Megaevolución"
+  }
+ },
+ "es-mx/cards/me06-114": {
+  "id": "me06-114",
+  "localId": "114",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/es-mx/me/me06/114",
+  "set": {
+   "id": "me06",
+   "name": "Dominio Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "holo",
+    "size": "standard",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "fr/cards/swsh7-125": {
+  "id": "swsh7-125",
+  "localId": "125",
+  "name": "Évoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/fr/swsh/swsh7/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "swsh7",
+   "name": "Évolution Céleste"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "fr/sets/swsh7": {
+  "id": "swsh7",
+  "name": "Évolution Céleste",
+  "releaseDate": "2021-08-27",
+  "serie": {
+   "id": "swsh",
+   "name": "Épée et Bouclier"
+  }
+ },
+ "fr/cards/sv03.5-133": {
+  "id": "sv03.5-133",
+  "localId": "133",
+  "name": "Évoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/fr/sv/sv03.5/133",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "sv03.5",
+   "name": "151"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   },
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "stamp": [
+     "pokemon-together"
+    ],
+    "variantId": "15i9grynje1x3z7wbc55wmlzcvxpeawg"
+   },
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "stamp": [
+     "snowflake"
+    ],
+    "variantId": "3a83wf50tz03efzvidn9umu5s"
+   }
+  ]
+ },
+ "fr/sets/sv03.5": {
+  "id": "sv03.5",
+  "name": "151",
+  "releaseDate": "2023-09-22",
+  "serie": {
+   "id": "sv",
+   "name": "Écarlate et Violet"
+  }
+ },
+ "fr/cards/me06-078": {
+  "id": "me06-078",
+  "localId": "078",
+  "name": "Évoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/fr/me/me06/078",
+  "set": {
+   "id": "me06",
+   "name": "Règne Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "fr/sets/me06": {
+  "id": "me06",
+  "name": "Règne Delta",
+  "releaseDate": "2026-11-06",
+  "serie": {
+   "id": "me",
+   "name": "Méga-Évolution"
+  }
+ },
+ "fr/cards/2018sm-fr-37": {
+  "id": "2018sm-fr-37",
+  "localId": "37",
+  "name": "Évoli",
+  "category": "Pokémon",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "2018sm-fr",
+   "name": "Collection McDonald's 2018"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Holo",
+    "size": "Standard",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "fr/sets/2018sm-fr": {
+  "id": "2018sm-fr",
+  "name": "Collection McDonald's 2018",
+  "releaseDate": "2018-06-13",
+  "serie": {
+   "id": "mc",
+   "name": "Collection McDonald's"
+  }
+ },
+ "fr/cards/A1-206": {
+  "id": "A1-206",
+  "localId": "206",
+  "name": "Évoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/fr/tcgp/A1/206",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "A1",
+   "name": "Puissance Génétique"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "fr/sets/A1": {
+  "id": "A1",
+  "name": "Puissance Génétique",
+  "releaseDate": "2024-10-30",
+  "serie": {
+   "id": "tcgp",
+   "name": "Jeu de Cartes à Collectionner Pokémon Pocket"
+  }
+ },
+ "fr/cards/sm9-120": {
+  "id": "sm9-120",
+  "localId": "120",
+  "name": "Évoli et Ronflex GX",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/fr/sm/sm9/120",
+  "dexId": [
+   133,
+   143
+  ],
+  "set": {
+   "id": "sm9",
+   "name": "Duo de Choc"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "fr/sets/sm9": {
+  "id": "sm9",
+  "name": "Duo de Choc",
+  "releaseDate": "2019-01-31",
+  "serie": {
+   "id": "sm",
+   "name": "Soleil et Lune"
+  }
+ },
+ "fr/cards/me06-114": {
+  "id": "me06-114",
+  "localId": "114",
+  "name": "Évoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/fr/me/me06/114",
+  "set": {
+   "id": "me06",
+   "name": "Règne Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "Holo",
+    "size": "Standard",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "fr/cards/A3b-066": {
+  "id": "A3b-066",
+  "localId": "066",
+  "name": "Sac Évoli",
+  "category": "Dresseur",
+  "set": {
+   "id": "A3b",
+   "name": "La Clairière d'Évoli"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "fr/sets/A3b": {
+  "id": "A3b",
+  "name": "La Clairière d'Évoli",
+  "releaseDate": "2025-06-26",
+  "serie": {
+   "id": "tcgp",
+   "name": "Jeu de Cartes à Collectionner Pokémon Pocket"
+  }
+ },
+ "de/cards/swsh7-125": {
+  "id": "swsh7-125",
+  "localId": "125",
+  "name": "Evoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/de/swsh/swsh7/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "swsh7",
+   "name": "Drachenwandel"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "de/sets/swsh7": {
+  "id": "swsh7",
+  "name": "Drachenwandel",
+  "releaseDate": "2021-08-27",
+  "serie": {
+   "id": "swsh",
+   "name": "Schwert & Schild"
+  }
+ },
+ "de/cards/sv03.5-133": {
+  "id": "sv03.5-133",
+  "localId": "133",
+  "name": "Evoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/de/sv/sv03.5/133",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "sv03.5",
+   "name": "151"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   },
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "stamp": [
+     "pokemon-together"
+    ],
+    "variantId": "15i9grynje1x3z7wbc55wmlzcvxpeawg"
+   },
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "stamp": [
+     "Schneeflocke"
+    ],
+    "variantId": "3a83wf50tz03efzvidn9umu5s"
+   }
+  ]
+ },
+ "de/sets/sv03.5": {
+  "id": "sv03.5",
+  "name": "151",
+  "releaseDate": "2023-09-22",
+  "serie": {
+   "id": "sv",
+   "name": "Karmesin & Purpur"
+  }
+ },
+ "de/cards/me06-078": {
+  "id": "me06-078",
+  "localId": "078",
+  "name": "Evoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/de/me/me06/078",
+  "set": {
+   "id": "me06",
+   "name": "Delta-Herrschaft"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "de/sets/me06": {
+  "id": "me06",
+  "name": "Delta-Herrschaft",
+  "releaseDate": "2026-11-06",
+  "serie": {
+   "id": "me",
+   "name": "Mega-Entwicklung"
+  }
+ },
+ "de/cards/A1-206": {
+  "id": "A1-206",
+  "localId": "206",
+  "name": "Evoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/de/tcgp/A1/206",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "A1",
+   "name": "Unschlagbare Gene"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "de/sets/A1": {
+  "id": "A1",
+  "name": "Unschlagbare Gene",
+  "releaseDate": "2024-10-30",
+  "serie": {
+   "id": "tcgp",
+   "name": "Pokémon‑Sammelkartenspiel‑Pocket"
+  }
+ },
+ "de/cards/sm9-120": {
+  "id": "sm9-120",
+  "localId": "120",
+  "name": "Evoli & Relaxo GX",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/de/sm/sm9/120",
+  "dexId": [
+   133,
+   143
+  ],
+  "set": {
+   "id": "sm9",
+   "name": "Teams Sind Trumpf"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "de/sets/sm9": {
+  "id": "sm9",
+  "name": "Teams Sind Trumpf",
+  "releaseDate": "2019-01-31",
+  "serie": {
+   "id": "sm",
+   "name": "Sonne & Mond"
+  }
+ },
+ "de/cards/me06-114": {
+  "id": "me06-114",
+  "localId": "114",
+  "name": "Evoli",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/de/me/me06/114",
+  "set": {
+   "id": "me06",
+   "name": "Delta-Herrschaft"
+  },
+  "variants_detailed": [
+   {
+    "type": "Holo",
+    "size": "Standard",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "it/cards/swsh7-125": {
+  "id": "swsh7-125",
+  "localId": "125",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/it/swsh/swsh7/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "swsh7",
+   "name": "Evoluzioni Eteree"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normale",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "it/sets/swsh7": {
+  "id": "swsh7",
+  "name": "Evoluzioni Eteree",
+  "releaseDate": "2021-08-27",
+  "serie": {
+   "id": "swsh",
+   "name": "Spada e Scudo"
+  }
+ },
+ "it/cards/sv03.5-133": {
+  "id": "sv03.5-133",
+  "localId": "133",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/it/sv/sv03.5/133",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "sv03.5",
+   "name": "151"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normale",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   },
+   {
+    "type": "Normale",
+    "size": "Standard",
+    "stamp": [
+     "pokemon-together"
+    ],
+    "variantId": "15i9grynje1x3z7wbc55wmlzcvxpeawg"
+   },
+   {
+    "type": "Normale",
+    "size": "Standard",
+    "stamp": [
+     "snowflake"
+    ],
+    "variantId": "3a83wf50tz03efzvidn9umu5s"
+   }
+  ]
+ },
+ "it/sets/sv03.5": {
+  "id": "sv03.5",
+  "name": "151",
+  "releaseDate": "2023-09-22",
+  "serie": {
+   "id": "sv",
+   "name": "Scarlatto e Violetto"
+  }
+ },
+ "it/cards/me06-078": {
+  "id": "me06-078",
+  "localId": "078",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/it/me/me06/078",
+  "set": {
+   "id": "me06",
+   "name": "Dominio Delta "
+  },
+  "variants_detailed": [
+   {
+    "type": "Normale",
+    "size": "Standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "it/sets/me06": {
+  "id": "me06",
+  "name": "Dominio Delta ",
+  "releaseDate": "2026-11-06",
+  "serie": {
+   "id": "me",
+   "name": "Megaevoluzione"
+  }
+ },
+ "it/cards/A1-206": {
+  "id": "A1-206",
+  "localId": "206",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/it/tcgp/A1/206",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "A1",
+   "name": "Geni Supremi"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "it/sets/A1": {
+  "id": "A1",
+  "name": "Geni Supremi",
+  "releaseDate": "2024-10-30",
+  "serie": {
+   "id": "tcgp",
+   "name": "Gioco di Carte Collezionabili Pokémon Pocket"
+  }
+ },
+ "it/cards/sm9-120": {
+  "id": "sm9-120",
+  "localId": "120",
+  "name": "Eevee e Snorlax GX",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/it/sm/sm9/120",
+  "dexId": [
+   133,
+   143
+  ],
+  "set": {
+   "id": "sm9",
+   "name": "Gioco di Squadra"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "it/sets/sm9": {
+  "id": "sm9",
+  "name": "Gioco di Squadra",
+  "releaseDate": "2019-01-31",
+  "serie": {
+   "id": "sm",
+   "name": "Sole e Luna"
+  }
+ },
+ "it/cards/me06-114": {
+  "id": "me06-114",
+  "localId": "114",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/it/me/me06/114",
+  "set": {
+   "id": "me06",
+   "name": "Dominio Delta "
+  },
+  "variants_detailed": [
+   {
+    "type": "Olografica",
+    "size": "Standard",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "pt/cards/swsh7-125": {
+  "id": "swsh7-125",
+  "localId": "125",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/pt/swsh/swsh7/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "swsh7",
+   "name": "Céus em Evolução"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Padrão",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Padrão",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "pt/sets/swsh7": {
+  "id": "swsh7",
+  "name": "Céus em Evolução",
+  "releaseDate": "2021-08-27",
+  "serie": {
+   "id": "swsh",
+   "name": "Espada e Escudo"
+  }
+ },
+ "pt/cards/sv03.5-133": {
+  "id": "sv03.5-133",
+  "localId": "133",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/pt/sv/sv03.5/133",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "sv03.5",
+   "name": "151"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Padrão",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Padrão",
+    "variantId": "cm4kqul3x1bwlz1f"
+   },
+   {
+    "type": "Normal",
+    "size": "Padrão",
+    "stamp": [
+     "pokemon-together"
+    ],
+    "variantId": "15i9grynje1x3z7wbc55wmlzcvxpeawg"
+   },
+   {
+    "type": "Normal",
+    "size": "Padrão",
+    "stamp": [
+     "snowflake"
+    ],
+    "variantId": "3a83wf50tz03efzvidn9umu5s"
+   }
+  ]
+ },
+ "pt/sets/sv03.5": {
+  "id": "sv03.5",
+  "name": "151",
+  "releaseDate": "2023-09-22",
+  "serie": {
+   "id": "sv",
+   "name": "Escarlate e Violeta"
+  }
+ },
+ "pt/cards/me06-078": {
+  "id": "me06-078",
+  "localId": "078",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/pt/me/me06/078",
+  "set": {
+   "id": "me06",
+   "name": "Reinado Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "Normal",
+    "size": "Padrão",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "Reverse",
+    "size": "Padrão",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "pt/sets/me06": {
+  "id": "me06",
+  "name": "Reinado Delta",
+  "releaseDate": "2026-11-06",
+  "serie": {
+   "id": "me",
+   "name": "Megaevolução"
+  }
+ },
+ "pt/cards/sm9-120": {
+  "id": "sm9-120",
+  "localId": "120",
+  "name": "Eevee e Snorlax GX",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/pt/sm/sm9/120",
+  "dexId": [
+   133,
+   143
+  ],
+  "set": {
+   "id": "sm9",
+   "name": "União de Aliados"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "Padrão",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "pt/sets/sm9": {
+  "id": "sm9",
+  "name": "União de Aliados",
+  "releaseDate": "2019-01-31",
+  "serie": {
+   "id": "sm",
+   "name": "Sol e Lua"
+  }
+ },
+ "pt/cards/me06-114": {
+  "id": "me06-114",
+  "localId": "114",
+  "name": "Eevee",
+  "category": "Pokémon",
+  "image": "https://assets.tcgdex.net/pt/me/me06/114",
+  "set": {
+   "id": "me06",
+   "name": "Reinado Delta"
+  },
+  "variants_detailed": [
+   {
+    "type": "Holo",
+    "size": "Padrão",
+    "variantId": "jr7oetx1mqug9"
+   }
+  ]
+ },
+ "pt-br/cards/A1-206": {
+  "id": "A1-206",
+  "localId": "206",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/pt-br/tcgp/A1/206",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "A1",
+   "name": "Dominação Genética"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "generated"
+   }
+  ]
+ },
+ "pt-br/sets/A1": {
+  "id": "A1",
+  "name": "Dominação Genética",
+  "releaseDate": "2024-10-30",
+  "serie": {
+   "id": "tcgp",
+   "name": "Pokémon Estampas Ilustradas Pocket"
+  }
+ },
+ "ja/cards/SV-P-031": {
+  "id": "SV-P-031",
+  "localId": "031",
+  "name": "イーブイ",
+  "category": "Pokemon",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "SV-P",
+   "name": "スカーレット&バイオレット プロモカード"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   }
+  ]
+ },
+ "ja/sets/SV-P": {
+  "id": "SV-P",
+  "name": "スカーレット&バイオレット プロモカード",
+  "releaseDate": "2022-11-29",
+  "serie": {
+   "id": "SV",
+   "name": "ポケモンカードゲーム スカーレット&バイオレット"
+  }
+ },
+ "ja/cards/SV8a-125": {
+  "id": "SV8a-125",
+  "localId": "125",
+  "name": "イーブイ",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/ja/SV/SV8a/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "SV8a",
+   "name": "テラスタルフェスex"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "foil": "masterball",
+    "variantId": "2asus05yghmpd1ud1sdmlq3as4e"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "ja/sets/SV8a": {
+  "id": "SV8a",
+  "name": "テラスタルフェスex",
+  "releaseDate": "2024-12-06",
+  "serie": {
+   "id": "SV",
+   "name": "ポケモンカードゲーム スカーレット&バイオレット"
+  }
+ },
+ "zh-tw/cards/SV-P-031": {
+  "id": "SV-P-031",
+  "localId": "031",
+  "name": "凍脊龍",
+  "category": "Pokemon",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "SV-P",
+   "name": "特典卡 朱&紫"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   }
+  ]
+ },
+ "zh-tw/sets/SV-P": {
+  "id": "SV-P",
+  "name": "特典卡 朱&紫",
+  "releaseDate": "2023-01-26",
+  "serie": {
+   "id": "SV",
+   "name": "朱&紫系列"
+  }
+ },
+ "zh-tw/cards/SV8a-125": {
+  "id": "SV8a-125",
+  "localId": "125",
+  "name": "伊布",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/zh-tw/SV/SV8a/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "SV8a",
+   "name": "太晶慶典ex"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "foil": "masterball",
+    "variantId": "2asus05yghmpd1ud1sdmlq3as4e"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "zh-tw/sets/SV8a": {
+  "id": "SV8a",
+  "name": "太晶慶典ex",
+  "releaseDate": "2024-12-20",
+  "serie": {
+   "id": "SV",
+   "name": "朱&紫系列"
+  }
+ },
+ "th/cards/SV8a-125": {
+  "id": "SV8a-125",
+  "localId": "125",
+  "name": "อีวุย",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/th/SV/SV8a/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "SV8a",
+   "name": "เทศกาลเทรัสตัลex"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "foil": "masterball",
+    "variantId": "2asus05yghmpd1ud1sdmlq3as4e"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "th/sets/SV8a": {
+  "id": "SV8a",
+  "name": "เทศกาลเทรัสตัลex",
+  "releaseDate": "2025-02-07",
+  "serie": {
+   "id": "SV",
+   "name": "สการ์เล็ต&ไวโอเล็ต"
+  }
+ },
+ "id/cards/SV8a-125": {
+  "id": "SV8a-125",
+  "localId": "125",
+  "name": "Eevee",
+  "category": "Pokemon",
+  "image": "https://assets.tcgdex.net/id/SV/SV8a/125",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "SV8a",
+   "name": "Festival Terastal ex"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "foil": "masterball",
+    "variantId": "2asus05yghmpd1ud1sdmlq3as4e"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "id/sets/SV8a": {
+  "id": "SV8a",
+  "name": "Festival Terastal ex",
+  "releaseDate": "2025-01-31",
+  "serie": {
+   "id": "SV",
+   "name": "Scarlet & Violet"
+  }
+ },
+ "zh-cn/cards/SV8a-125": {
+  "id": "SV8a-125",
+  "localId": "125",
+  "name": "伊布",
+  "category": "Pokemon",
+  "dexId": [
+   133
+  ],
+  "set": {
+   "id": "SV8a",
+   "name": "太晶慶典ex"
+  },
+  "variants_detailed": [
+   {
+    "type": "normal",
+    "size": "standard",
+    "variantId": "endfynwn4n10gzq"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "foil": "masterball",
+    "variantId": "2asus05yghmpd1ud1sdmlq3as4e"
+   },
+   {
+    "type": "reverse",
+    "size": "standard",
+    "variantId": "cm4kqul3x1bwlz1f"
+   }
+  ]
+ },
+ "zh-cn/sets/SV8a": {
+  "id": "SV8a",
+  "name": "太晶慶典ex",
+  "releaseDate": "2024-12-20",
+  "serie": {
+   "id": "SV",
+   "name": "朱&紫"
+  }
+ }
+}

@@ -1,0 +1,48 @@
+schema: spec-driven
+
+context: |
+  Language: Spanish
+  All artifacts must be written in Spanish.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Proyecto: poke-nitsu, app web personal (un solo usuario) para registrar una
+  colección de cartas de Pokémon TCG. Empieza por el master set de Eevee.
+  Alcance: solo Eevee (Pokédex 133), sin evoluciones. Solo cartas físicas.
+
+  Stack: Next.js (App Router) + TypeScript, PostgreSQL, Drizzle,
+  Tailwind + shadcn/ui, Vitest, pnpm. Postgres local con Docker Compose.
+  Fuentes del catálogo: API de TCGdex (base), un CSV local privado (completa) y
+  edición manual (manda sobre las demás). El CSV nunca se sube a git.
+  Interfaz en español. Código e identificadores en inglés.
+
+  Vocabulario:
+  - Región: Internacional, Japón o China (chino simplificado).
+  - Carta: una combinación de región, expansión y número, sin importar el idioma.
+  - Variante: normal, reverse, holo, patrón (Poké Ball, Master Ball, cosmos, etc.),
+    1.ª edición, sello, sticker, jumbo, código e-Reader, etc.
+  - Impresión: carta + variante + idioma. Es lo que se posee.
+  - Master set "Todos los idiomas": cada impresión cuenta.
+  - Master set "Cartas distintas": cada carta + variante cuenta una vez;
+    se muestra en inglés por defecto.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
