@@ -20,6 +20,15 @@ pnpm dev                      # http://127.0.0.1:3000
 No hace falta configurar nada. Para usar otra base, define las variables de `.env.example`
 en tu terminal.
 
+## Uso
+
+- **Colección:** elige el master set y los filtros; quedan en la dirección de la página.
+  "La tengo" registra una copia en el idioma que se muestra.
+- **Detalle:** abre una carta para registrar copias en otro idioma, o para corregir,
+  excluir o agregar variantes.
+- **Agregar carta:** para una carta que falta en el catálogo.
+- **Excluidas:** lo que no cuenta, con la opción de volver a incluirlo.
+
 ## Catálogo
 
 Hay tres orígenes. Cuando se contradicen manda el de mayor prioridad, sin importar el orden

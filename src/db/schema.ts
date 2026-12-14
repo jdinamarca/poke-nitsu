@@ -133,6 +133,8 @@ export const printings = pgTable(
     cardId: integer("card_id").notNull(),
     editionId: integer("edition_id").notNull(),
     variantId: integer("variant_id").notNull(),
+    /** El usuario quitó este idioma: se conserva para que una importación no lo devuelva. */
+    excluded: boolean("excluded").notNull().default(false),
     origin: origin("origin").notNull(),
   },
   (t) => [

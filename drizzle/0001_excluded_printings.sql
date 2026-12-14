@@ -1,0 +1,1 @@
+ALTER TABLE "printings" ADD COLUMN "excluded" boolean DEFAULT false NOT NULL;

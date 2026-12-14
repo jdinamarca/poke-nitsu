@@ -33,26 +33,26 @@
 
 ## 5. Master sets y progreso
 
-- [ ] 5.1 Implementar la consulta de "Todos los idiomas"; verificar con pruebas los escenarios de su requisito
-- [ ] 5.2 Implementar la consulta de "Cartas distintas" con el idioma mostrado y el completado por cualquier idioma; verificar con pruebas los escenarios de esos requisitos
-- [ ] 5.3 Agregar los filtros por región, serie, expansión, idioma y estado a ambas consultas; verificar con pruebas las combinaciones y el filtro de idioma en "Cartas distintas"
-- [ ] 5.4 Calcular el progreso general y el de la selección; verificar con pruebas las copias repetidas, las exclusiones de cartas y variantes, el filtro de estado y un total de 0
+- [x] 5.1 Implementar la consulta de "Todos los idiomas"; verificar con pruebas los escenarios de su requisito
+- [x] 5.2 Implementar la consulta de "Cartas distintas" con el idioma mostrado y el completado por cualquier idioma; verificar con pruebas los escenarios de esos requisitos
+- [x] 5.3 Agregar los filtros por región, serie, expansión, idioma y estado a ambas consultas; verificar con pruebas las combinaciones y el filtro de idioma en "Cartas distintas"
+- [x] 5.4 Calcular el progreso general y el de la selección; verificar con pruebas las copias repetidas, las exclusiones de cartas y variantes, el filtro de estado y un total de 0
 
 ## 6. Exploración
 
-- [ ] 6.1 Implementar la lectura y escritura de filtros en la URL; verificar con pruebas que ignora valores inválidos y limpia la serie y la expansión que no correspondan al cambiar de región o de serie
-- [ ] 6.2 Crear la grilla de cartas con sus datos y el marcador sin imagen; verificar en el navegador con una carta con imagen y otra sin ella
-- [ ] 6.3 Crear el selector de master set, los filtros y el estado sin resultados; verificar en el navegador que recargar conserva la vista
-- [ ] 6.4 Mostrar ambos progresos y la aclaración sobre el catálogo disponible; verificar que cambian al filtrar
+- [x] 6.1 Implementar la lectura y escritura de filtros en la URL; verificar con pruebas que ignora valores inválidos y limpia la serie y la expansión que no correspondan al cambiar de región o de serie
+- [x] 6.2 Crear la grilla de cartas con sus datos y el marcador sin imagen; verificar en el navegador con una carta con imagen y otra sin ella
+- [x] 6.3 Crear el selector de master set, los filtros y el estado sin resultados; verificar en el navegador que recargar conserva la vista
+- [x] 6.4 Mostrar ambos progresos y la aclaración sobre el catálogo disponible; verificar que cambian al filtrar
 
 ## 7. Registro y edición
 
-- [ ] 7.1 Implementar las acciones para fijar la cantidad y excluir o incluir cartas y variantes; verificar con pruebas que rechazan -1 y 1,5 y que 0 elimina el registro
-- [ ] 7.2 Agregar el marcado rápido en la grilla, con reversión y aviso si falla; verificar deteniendo Postgres durante un cambio
-- [ ] 7.3 Crear el detalle de la carta con cantidad por idioma y variante; verificar que una copia en español completa la carta distinta e indica su idioma
-- [ ] 7.4 Crear la vista de elementos excluidos; verificar que excluir y volver a incluir una carta y una variante conserva las copias
-- [ ] 7.5 Implementar el alta, la corrección y la eliminación manual de cartas, idiomas y variantes; verificar con pruebas los escenarios de edición manual, incluidos duplicados y elementos con copias
-- [ ] 7.6 Crear los formularios de edición manual; verificar en el navegador que una variante agregada aparece como faltante
+- [x] 7.1 Implementar las acciones para fijar la cantidad y excluir o incluir cartas y variantes; verificar con pruebas que rechazan -1 y 1,5 y que 0 elimina el registro
+- [x] 7.2 Agregar el marcado rápido en la grilla, con reversión y aviso si falla; verificar deteniendo Postgres durante un cambio
+- [x] 7.3 Crear el detalle de la carta con cantidad por idioma y variante; verificar que una copia en español completa la carta distinta e indica su idioma
+- [x] 7.4 Crear la vista de elementos excluidos; verificar que excluir y volver a incluir una carta y una variante conserva las copias
+- [x] 7.5 Implementar el alta, la corrección y la eliminación manual de cartas, idiomas y variantes; verificar con pruebas los escenarios de edición manual, incluidos duplicados y elementos con copias
+- [x] 7.6 Crear los formularios de edición manual; verificar en el navegador que una variante agregada aparece como faltante
 
 ## 8. Verificación integral
 

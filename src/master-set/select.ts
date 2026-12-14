@@ -1,0 +1,87 @@
+import { LANGUAGES } from "@/catalog/tcgdex/languages";
+import type { Filters, MasterSet } from "./filters";
+import type { CatalogVariant, Printing } from "./load";
+
+/** Un elemento del master set, con la impresión que lo representa. */
+export type Item = {
+  key: string;
+  variant: CatalogVariant;
+  printing: Printing;
+  owned: boolean;
+  /** Idiomas de las copias que lo completan. */
+  ownedLanguages: string[];
+};
+export type Progress = { owned: number; total: number };
+
+/** Inglés, japonés y luego el resto, siempre en el mismo orden. */
+const DISPLAY_ORDER = ["en", "ja", ...LANGUAGES.map((l) => l.code)];
+const displayRank = (language: string) => {
+  const rank = DISPLAY_ORDER.indexOf(language);
+  return rank === -1 ? DISPLAY_ORDER.length : rank;
+};
+
+function itemsOf(
+  catalog: CatalogVariant[],
+  masterSet: MasterSet,
+  language: string | null,
+): Item[] {
+  return catalog.flatMap((variant): Item[] => {
+    const shown = variant.printings
+      .filter((p) => !language || p.language === language)
+      .sort((a, b) => displayRank(a.language) - displayRank(b.language));
+    if (masterSet === "all") {
+      return shown.map((printing) => ({
+        key: `p${printing.id}`,
+        variant,
+        printing,
+        owned: printing.quantity > 0,
+        ownedLanguages: printing.quantity > 0 ? [printing.language] : [],
+      }));
+    }
+    if (shown.length === 0) return [];
+    // Una copia en cualquier idioma completa la carta, aunque se esté filtrando por otro.
+    const ownedLanguages = variant.printings.filter((p) => p.quantity > 0).map((p) => p.language);
+    return [
+      {
+        key: `v${variant.id}`,
+        variant,
+        printing: shown[0],
+        owned: ownedLanguages.length > 0,
+        ownedLanguages,
+      },
+    ];
+  });
+}
+
+export const progressOf = (items: Item[]): Progress => ({
+  owned: items.filter((item) => item.owned).length,
+  total: items.length,
+});
+
+/** Sin mostrar 100 % hasta completarlo. */
+export const percentage = ({ owned, total }: Progress) =>
+  total === 0 ? 0 : Math.floor((owned / total) * 100);
+
+export function selectMasterSet(catalog: CatalogVariant[], filters: Filters) {
+  const everything = itemsOf(catalog, filters.masterSet, null);
+  const selected = itemsOf(
+    catalog.filter(
+      (v) =>
+        (!filters.region || v.region === filters.region) &&
+        (!filters.series || v.series.key === filters.series) &&
+        (!filters.set || v.set.key === filters.set),
+    ),
+    filters.masterSet,
+    filters.language,
+  );
+  return {
+    everything,
+    overall: progressOf(everything),
+    /** El filtro de estado no cuenta: si no, siempre daría 0 o 100 %. */
+    selection: progressOf(selected),
+    selected,
+    items: filters.status
+      ? selected.filter((item) => item.owned === (filters.status === "owned"))
+      : selected,
+  };
+}

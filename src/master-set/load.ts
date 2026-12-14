@@ -1,0 +1,89 @@
+import { and, asc, eq } from "drizzle-orm";
+import { displayName, variantTitle } from "@/catalog/labels";
+import type { Db } from "@/db/client";
+import * as s from "@/db/schema";
+import type { Region } from "@/db/schema";
+
+export type Printing = {
+  id: number;
+  language: string;
+  name: string | null;
+  imageUrl: string | null;
+  quantity: number;
+};
+
+/** Una carta con una variante: la unidad que se cuenta en "Cartas distintas". */
+export type CatalogVariant = {
+  id: number;
+  cardId: number;
+  title: string;
+  number: string;
+  region: Region;
+  /** Los códigos se repiten entre regiones, así que la clave las incluye. */
+  series: { key: string; name: string };
+  set: { key: string; name: string; releaseDate: string | null };
+  printings: Printing[];
+};
+
+/** Todo lo que cuenta en los master sets, con las copias registradas. */
+export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
+  const rows = await db
+    .select({
+      printingId: s.printings.id,
+      edition: s.cardEditions,
+      quantity: s.collectionEntries.quantity,
+      variant: s.variants,
+      number: s.cards.number,
+      set: s.sets,
+      series: s.series,
+    })
+    .from(s.printings)
+    .innerJoin(s.cardEditions, eq(s.cardEditions.id, s.printings.editionId))
+    .innerJoin(s.variants, eq(s.variants.id, s.printings.variantId))
+    .innerJoin(s.cards, eq(s.cards.id, s.printings.cardId))
+    .innerJoin(s.sets, eq(s.sets.id, s.cards.setId))
+    .innerJoin(s.series, eq(s.series.id, s.sets.seriesId))
+    .leftJoin(s.collectionEntries, eq(s.collectionEntries.printingId, s.printings.id))
+    .where(
+      and(
+        eq(s.cards.excluded, false),
+        eq(s.variants.excluded, false),
+        eq(s.printings.excluded, false),
+      ),
+    )
+    .orderBy(asc(s.sets.releaseDate), asc(s.sets.id), asc(s.cards.id), asc(s.variants.id));
+
+  const variants = new Map<number, CatalogVariant>();
+  for (const row of rows) {
+    let variant = variants.get(row.variant.id);
+    if (!variant) {
+      const { region } = row.set;
+      variant = {
+        id: row.variant.id,
+        cardId: row.variant.cardId,
+        title: variantTitle(row.variant),
+        number: row.number,
+        region,
+        series: { key: `${region}.${row.series.code}`, name: displayName(row.series.names) },
+        set: {
+          key: `${region}.${row.set.code}`,
+          name: displayName(row.set.names),
+          releaseDate: row.set.releaseDate,
+        },
+        printings: [],
+      };
+      variants.set(row.variant.id, variant);
+    }
+    variant.printings.push({
+      id: row.printingId,
+      language: row.edition.language,
+      name: row.edition.name,
+      imageUrl: row.edition.imageUrl,
+      quantity: row.quantity ?? 0,
+    });
+  }
+  const byNumber = new Intl.Collator("en", { numeric: true });
+  return [...variants.values()].sort((a, b) =>
+    a.set.key === b.set.key ? byNumber.compare(a.number, b.number) || a.id - b.id : 0,
+  );
+}

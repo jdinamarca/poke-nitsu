@@ -45,7 +45,7 @@ Las páginas leen Postgres desde el servidor y los cambios se guardan con Server
 | `cards` | Expansión, número y `excluded` | expansión + número normalizado |
 | `card_editions` | Nombre e imagen por idioma | carta + idioma |
 | `variants` | Tipo, tamaño, subtipo, marcas (sellos y stickers), patrón, código e-Reader, detalle, `misprint` y `excluded` | carta + clave de variante |
-| `printings` | Edición + variante | edición + variante |
+| `printings` | Edición + variante y `excluded` (idioma quitado a mano) | edición + variante |
 | `collection_entries` | Impresión y cantidad (`CHECK quantity > 0`) | impresión |
 
 Los nombres de series y expansiones se guardan por idioma en una columna `jsonb`. La cantidad 0 se representa borrando la fila.
@@ -60,7 +60,7 @@ La región forma parte de la clave porque TCGdex usa IDs de serie que solo difie
 Se forma con tipo, tamaño, subtipo, marcas ordenadas, patrón, código e-Reader y detalle. El patrón corresponde a `foil` en TCGdex. Cada marca guarda si es sello o sticker; TCGdex solo informa sellos (`stamp`), así que los stickers llegan por CSV o edición manual. El detalle distingue casos que ningún otro atributo cubre, como la posición de una carta repetida en un mazo (Battle Academy 2020, 26 y 36). No se usa `variantId` porque no está confirmado que sea estable; solo sirve durante la importación para unir los atributos traducidos, que se leen en inglés o japonés. Si dos variantes de una carta producen la misma clave, la importación falla con un error explícito en vez de fusionarlas.
 
 ### 4. Los master sets son consultas, no tablas
-- **Todos los idiomas:** una fila por `printing` cuya carta y variante no estén excluidas.
+- **Todos los idiomas:** una fila por `printing` no excluida, cuya carta y variante tampoco lo estén.
 - **Cartas distintas:** una fila por `variant` no excluida, de una carta no excluida; está completa si alguna de sus impresiones tiene copias.
 
 Así no hay datos que sincronizar al cambiar de master set. El volumen, de cientos de filas, no justifica precalcular.
@@ -88,17 +88,25 @@ Se descartó leer el formato de PokéCottage directamente: ataría la app a una 
 ### 7. Prioridad por origen
 El orden es `manual` > `csv` > `tcgdex`. Una importación solo modifica filas de origen igual o inferior al suyo; corregir una fila en la app cambia su origen a `manual`. Registrar cambios campo por campo sería más fino, pero no se justifica para un solo usuario.
 
+Corregir en la app algo importado no puede borrar el original, porque la siguiente importación lo volvería a crear y contaría dos veces:
+
+- **Variante:** la corregida se crea como manual y recibe las impresiones con sus copias; la original queda excluida.
+- **Idioma quitado:** la impresión se conserva con `excluded`.
+- **Número de carta:** el número original queda reservado por una carta excluida.
+
+Solo se eliminan de verdad los elementos agregados a mano y sin copias. Al eliminar la última variante de una carta manual se elimina la carta.
+
 ### 8. Informe de conciliación
 Cada variante guarda todas las fuentes que la listaron. Con eso, `pnpm catalog:diff` lista las cartas presentes en ambas cuyas variantes difieren, y separa las que requieren una decisión de las que el CSV solo amplía. No decide nada: cada diferencia se resuelve en el CSV o en la app.
 
 ### 9. Filtros en la URL
-`?ms=distinct&region=…&serie=…&set=…&lang=…&estado=…`. La página se calcula en el servidor a partir de esos parámetros, y los valores desconocidos se ignoran. Las series se agrupan por región en el selector.
+`?ms=distinct&region=…&serie=…&set=…&lang=…&estado=…`. La página se calcula en el servidor a partir de esos parámetros, y los valores desconocidos se ignoran. Las series se agrupan por región en el selector. La grilla agrupa por serie y no por expansión, porque casi todas las expansiones tienen un solo Eevee; cada carta indica la suya.
 
 ### 10. Solo acceso local
 La app y Postgres escuchan en `127.0.0.1`, ya que no hay inicio de sesión. Publicarla o abrirla a la red local requiere antes un cambio que agregue autenticación.
 
 ### 11. Pruebas
-Vitest con respuestas de TCGdex guardadas como fixtures para la importación, y una base Postgres de pruebas para las consultas y restricciones. No se simula la base, porque las reglas de conteo viven en SQL.
+Vitest con respuestas de TCGdex guardadas como fixtures para la importación, y una base Postgres de pruebas para las consultas y restricciones. No se simula la base, porque las restricciones y las correcciones manuales dependen de ella.
 
 ## Risks / Trade-offs
 
