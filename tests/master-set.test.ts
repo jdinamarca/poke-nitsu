@@ -232,3 +232,21 @@ describe("filtros en la dirección", () => {
     });
   });
 });
+
+describe("texto de búsqueda", () => {
+  it("incluye expansión, código, número, año, región, variante e idiomas", async () => {
+    await seedAll();
+    const { items } = await view({ set: "international.swsh7" });
+    const normal = items.find((i) => i.variant.title === "Normal")!;
+    for (const word of ["evolving", "skies", "swsh7", "125", "2021", "internacional", "normal", "es", "espanol", "frances"])
+      expect(normal.searchText.split(" ")).toContain(word);
+  });
+
+  it("en todos los idiomas, cada impresión lleva solo su idioma", async () => {
+    await seedAll();
+    const { items } = await view({ masterSet: "all", set: "international.swsh7" });
+    const french = items.find((i) => i.printing.language === "fr")!;
+    expect(french.searchText).toContain("frances");
+    expect(french.searchText).not.toContain("espanol");
+  });
+});

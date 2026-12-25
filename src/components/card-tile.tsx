@@ -6,7 +6,7 @@ import type { CardImageSource } from "@/images/candidates";
 import { CardImage } from "./card-image";
 import { ErrorText, QuantityControl, useQuantity } from "./quantity-control";
 
-type Props = {
+export type CardTileProps = {
   cardId: number;
   printingId: number;
   quantity: number;
@@ -20,7 +20,7 @@ type Props = {
   otherLanguages: string[];
 };
 
-export function CardTile(props: Props) {
+export function CardTile(props: CardTileProps) {
   const { quantity, change, error } = useQuantity(props.printingId, props.quantity);
   const language = languageLabel(props.language);
   const owned = quantity > 0 || props.otherLanguages.length > 0;

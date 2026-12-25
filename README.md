@@ -23,6 +23,9 @@ en tu terminal.
 ## Uso
 
 - **Colección:** elige el master set y los filtros; quedan en la dirección de la página.
+- **Buscar:** escribe expansión, código, número, año, región, idioma o variante (`neo 49`, `mcdonalds 2024 es`).
+  No importan tildes, mayúsculas ni orden; se combina con los filtros. Con teclado, `/` abre el buscador,
+  `Esc` lo borra y basta con escribir tras marcar una carta para buscar la siguiente.
   "La tengo" registra una copia en el idioma que se muestra.
 - **Detalle:** abre una carta para registrar copias en otro idioma, o para corregir,
   excluir o agregar variantes.

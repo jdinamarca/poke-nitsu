@@ -1,10 +1,11 @@
 import { and, asc, eq } from "drizzle-orm";
-import { displayName, variantTitle } from "@/catalog/labels";
+import { displayName, REGION_LABELS, variantTitle } from "@/catalog/labels";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 import type { Region } from "@/db/schema";
 import { type CardImageSource, imageCandidates } from "@/images/candidates";
 import { listLocalImages, localImageUrl } from "@/images/local";
+import { numberForms, searchText } from "./search";
 
 export type Printing = {
   id: number;
@@ -26,6 +27,8 @@ export type CatalogVariant = {
   series: { key: string; name: string };
   set: { key: string; name: string; releaseDate: string | null };
   printings: Printing[];
+  /** Expansión, serie, número, año, región y variante, para el buscador. */
+  searchText: string;
 };
 
 /** Todo lo que cuenta en los master sets, con las copias registradas. */
@@ -70,10 +73,11 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
     let variant = variants.get(row.variant.id);
     if (!variant) {
       const { region } = row.set;
+      const title = variantTitle(row.variant);
       variant = {
         id: row.variant.id,
         cardId: row.variant.cardId,
-        title: variantTitle(row.variant),
+        title,
         number: row.number,
         region,
         series: { key: `${region}.${row.series.code}`, name: displayName(row.series.names) },
@@ -83,6 +87,17 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
           releaseDate: row.set.releaseDate,
         },
         printings: [],
+        searchText: searchText([
+          ...Object.values(row.set.names),
+          row.set.code,
+          ...Object.values(row.series.names),
+          row.series.code,
+          ...numberForms(row.number),
+          row.set.releaseDate?.slice(0, 4),
+          REGION_LABELS[region],
+          region,
+          title,
+        ]),
       };
       variants.set(row.variant.id, variant);
     }

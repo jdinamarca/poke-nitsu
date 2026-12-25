@@ -1,6 +1,8 @@
 import { LANGUAGES } from "@/catalog/tcgdex/languages";
 import type { Filters, MasterSet } from "./filters";
+import { languageLabel } from "@/catalog/labels";
 import type { CatalogVariant, Printing } from "./load";
+import { searchText } from "./search";
 
 /** Un elemento del master set, con la impresión que lo representa. */
 export type Item = {
@@ -10,6 +12,8 @@ export type Item = {
   owned: boolean;
   /** Idiomas de las copias que lo completan. */
   ownedLanguages: string[];
+  /** Lo de la variante más idioma y nombre de las impresiones que representa. */
+  searchText: string;
 };
 export type Progress = { owned: number; total: number };
 
@@ -36,6 +40,7 @@ function itemsOf(
         printing,
         owned: printing.quantity > 0,
         ownedLanguages: printing.quantity > 0 ? [printing.language] : [],
+        searchText: itemSearchText(variant, [printing]),
       }));
     }
     if (shown.length === 0) return [];
@@ -48,12 +53,19 @@ function itemsOf(
         printing: shown[0],
         owned: ownedLanguages.length > 0,
         ownedLanguages,
+        searchText: itemSearchText(variant, shown),
       },
     ];
   });
 }
 
-export const progressOf = (items: Item[]): Progress => ({
+const itemSearchText = (variant: CatalogVariant, printings: Printing[]) =>
+  searchText([
+    variant.searchText,
+    ...printings.flatMap((p) => [p.language, languageLabel(p.language), p.name]),
+  ]);
+
+export const progressOf = (items: { owned: boolean }[]): Progress => ({
   owned: items.filter((item) => item.owned).length,
   total: items.length,
 });

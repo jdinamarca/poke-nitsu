@@ -10,6 +10,7 @@ import {
   type Filters,
   filtersToQuery,
   NO_FILTERS,
+  SEARCH_PARAM,
 } from "@/master-set/filters";
 import type { Region } from "@/db/schema";
 import { rememberCollectionView } from "./collection-link";
@@ -23,13 +24,15 @@ export function FilterBar({ filters: saved, options }: { filters: Filters; optio
   const router = useRouter();
   const [filters, setFilters] = useOptimistic(saved);
   const [pending, startTransition] = useTransition();
-  useEffect(() => rememberCollectionView(filtersToQuery(saved)), [saved]);
+  // Con la búsqueda incluida: el buscador la cambia sin pasar por el servidor.
+  useEffect(() => rememberCollectionView(window.location.search), [saved]);
 
   const apply = (change: Partial<Filters>) =>
     startTransition(() => {
       const next = changeFilters(filters, change, options);
       setFilters(next);
-      router.replace(`/${filtersToQuery(next)}`, { scroll: false });
+      const search = new URLSearchParams(window.location.search).get(SEARCH_PARAM);
+      router.replace(`/${filtersToQuery(next, search)}`, { scroll: false });
     });
 
   const available = availableOptions(filters, options);

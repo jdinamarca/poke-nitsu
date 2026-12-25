@@ -27,6 +27,8 @@ const PARAMS = {
   language: "lang",
   status: "estado",
 } as const satisfies Record<keyof Filters, string>;
+/** La búsqueda por texto se filtra en el navegador; aquí solo viaja en la dirección. */
+export const SEARCH_PARAM = "q";
 const STATUS = { tengo: "owned", faltan: "missing" } as const;
 
 export const NO_FILTERS = {
@@ -119,7 +121,7 @@ export function changeFilters(filters: Filters, change: Partial<Filters>, option
   return consistent({ ...filters, ...change }, options);
 }
 
-export function filtersToQuery(filters: Filters) {
+export function filtersToQuery(filters: Filters, search?: string | null) {
   const params = new URLSearchParams();
   if (filters.masterSet === "all") params.set(PARAMS.masterSet, "all");
   for (const key of ["region", "series", "set", "language"] as const) {
@@ -127,6 +129,7 @@ export function filtersToQuery(filters: Filters) {
     if (value) params.set(PARAMS[key], value);
   }
   if (filters.status) params.set(PARAMS.status, filters.status === "owned" ? "tengo" : "faltan");
+  if (search?.trim()) params.set(SEARCH_PARAM, search);
   const query = params.toString();
   return query ? `?${query}` : "";
 }
