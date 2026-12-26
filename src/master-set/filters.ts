@@ -3,13 +3,14 @@ import type { Region } from "@/db/schema";
 import type { CatalogVariant } from "./load";
 
 export type MasterSet = "distinct" | "all";
+export type Status = "owned" | "missing" | "repeated";
 export type Filters = {
   masterSet: MasterSet;
   region: Region | null;
   series: string | null;
   set: string | null;
   language: string | null;
-  status: "owned" | "missing" | null;
+  status: Status | null;
 };
 
 export type FilterOptions = {
@@ -29,7 +30,7 @@ const PARAMS = {
 } as const satisfies Record<keyof Filters, string>;
 /** La búsqueda por texto se filtra en el navegador; aquí solo viaja en la dirección. */
 export const SEARCH_PARAM = "q";
-const STATUS = { tengo: "owned", faltan: "missing" } as const;
+const STATUS = { tengo: "owned", faltan: "missing", repetidas: "repeated" } as const;
 
 export const NO_FILTERS = {
   region: null,
@@ -38,6 +39,12 @@ export const NO_FILTERS = {
   language: null,
   status: null,
 } satisfies Omit<Filters, "masterSet">;
+
+/** Las tengo, me faltan o tengo más de una copia: lo que sobra para cambiar. */
+export function hasStatus(item: { owned: boolean; copies: number }, status: Status | null) {
+  if (status === "repeated") return item.copies > 1;
+  return !status || item.owned === (status === "owned");
+}
 
 export function filterOptions(catalog: CatalogVariant[]): FilterOptions {
   const series = new Map<string, FilterOptions["series"][number]>();
@@ -128,7 +135,10 @@ export function filtersToQuery(filters: Filters, search?: string | null) {
     const value = filters[key];
     if (value) params.set(PARAMS[key], value);
   }
-  if (filters.status) params.set(PARAMS.status, filters.status === "owned" ? "tengo" : "faltan");
+  if (filters.status) {
+    const [word] = Object.entries(STATUS).find(([, status]) => status === filters.status)!;
+    params.set(PARAMS.status, word);
+  }
   if (search?.trim()) params.set(SEARCH_PARAM, search);
   const query = params.toString();
   return query ? `?${query}` : "";

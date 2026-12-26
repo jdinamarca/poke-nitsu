@@ -1,5 +1,5 @@
 import { LANGUAGES } from "@/catalog/tcgdex/languages";
-import type { Filters, MasterSet } from "./filters";
+import { type Filters, hasStatus, type MasterSet } from "./filters";
 import { languageLabel } from "@/catalog/labels";
 import type { CatalogVariant, Printing } from "./load";
 import { searchText } from "./search";
@@ -12,6 +12,8 @@ export type Item = {
   owned: boolean;
   /** Idiomas de las copias que lo completan. */
   ownedLanguages: string[];
+  /** En "Cartas distintas", la suma de todos los idiomas. */
+  copies: number;
   /** Lo de la variante más idioma y nombre de las impresiones que representa. */
   searchText: string;
 };
@@ -40,6 +42,7 @@ function itemsOf(
         printing,
         owned: printing.quantity > 0,
         ownedLanguages: printing.quantity > 0 ? [printing.language] : [],
+        copies: printing.quantity,
         searchText: itemSearchText(variant, [printing]),
       }));
     }
@@ -53,6 +56,7 @@ function itemsOf(
         printing: shown[0],
         owned: ownedLanguages.length > 0,
         ownedLanguages,
+        copies: variant.printings.reduce((sum, p) => sum + p.quantity, 0),
         searchText: itemSearchText(variant, shown),
       },
     ];
@@ -92,8 +96,6 @@ export function selectMasterSet(catalog: CatalogVariant[], filters: Filters) {
     /** El filtro de estado no cuenta: si no, siempre daría 0 o 100 %. */
     selection: progressOf(selected),
     selected,
-    items: filters.status
-      ? selected.filter((item) => item.owned === (filters.status === "owned"))
-      : selected,
+    items: selected.filter((item) => hasStatus(item, filters.status)),
   };
 }

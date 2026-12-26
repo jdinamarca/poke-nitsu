@@ -5,7 +5,7 @@ import Link from "next/link";
 import { type ReactNode, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { REGION_LABELS } from "@/catalog/labels";
 import type { Region } from "@/db/schema";
-import { type Filters, SEARCH_PARAM } from "@/master-set/filters";
+import { type Filters, hasStatus, SEARCH_PARAM } from "@/master-set/filters";
 import { matchesQuery, parseQuery } from "@/master-set/search";
 import { progressOf } from "@/master-set/select";
 import { CardTile, type CardTileProps } from "./card-tile";
@@ -16,6 +16,7 @@ export type Tile = {
   key: string;
   card: CardTileProps;
   owned: boolean;
+  copies: number;
   region: Region;
   series: { key: string; name: string };
   searchText: string;
@@ -44,7 +45,7 @@ export function CollectionView({ tiles, status, narrowed, initialQuery, resetHre
     () => tiles.filter((tile) => matchesQuery(tile.searchText, terms)),
     [tiles, terms],
   );
-  const shown = status ? found.filter((tile) => tile.owned === (status === "owned")) : found;
+  const shown = found.filter((tile) => hasStatus(tile, status));
 
   const search = (value: string) => {
     setQuery(value);
@@ -190,6 +191,8 @@ function NoResults(props: {
           ? "Todavía no tienes cartas de esta selección."
           : props.status === "missing"
             ? "Tienes todas las cartas de esta selección."
+            : props.status === "repeated"
+              ? "No tienes más de una copia de ninguna carta de esta selección."
             : props.searching
               ? "Revisa lo escrito o prueba con menos palabras."
               : "Prueba con otra combinación."}

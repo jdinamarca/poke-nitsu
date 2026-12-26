@@ -250,3 +250,26 @@ describe("texto de búsqueda", () => {
     expect(french.searchText).not.toContain("espanol");
   });
 });
+
+describe("repetidas", () => {
+  it("en cartas distintas suma los idiomas; en todos los idiomas, cada impresión por separado", async () => {
+    await seedAll();
+    await own("swsh7", "en", "normal", 1);
+    await own("swsh7", "es", "normal", 1);
+    await own("base2", "en", "normal", 3);
+    expect(summary((await view({ status: "repeated" })).items)).toEqual([
+      "Jungle Normal en",
+      "Evolving Skies Normal en",
+    ]);
+    expect(summary((await view({ masterSet: "all", status: "repeated" })).items)).toEqual([
+      "Jungle Normal en",
+    ]);
+  });
+
+  it("viaja en la dirección", () => {
+    const all = filterOptions([]);
+    const filters = { ...parseFilters({}, all), status: "repeated" as const };
+    expect(filtersToQuery(filters)).toBe("?estado=repetidas");
+    expect(parseFilters({ estado: "repetidas" }, all).status).toBe("repeated");
+  });
+});

@@ -63,10 +63,11 @@ async function Collection({ searchParams }: Pick<PageProps<"/">, "searchParams">
   );
 }
 
-function toTile({ key, variant, printing, owned, ownedLanguages, searchText }: Item): Tile {
+function toTile({ key, variant, printing, owned, copies, ownedLanguages, searchText }: Item): Tile {
   return {
     key,
     owned,
+    copies,
     region: variant.region,
     series: variant.series,
     searchText,
