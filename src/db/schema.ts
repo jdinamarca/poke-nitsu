@@ -70,6 +70,10 @@ export const cards = pgTable(
       .references(() => sets.id),
     /** Normalizado: sin ceros a la izquierda ni total. */
     number: text("number").notNull(),
+    /** Null si ninguna fuente lo da. */
+    illustrator: text("illustrator"),
+    /** Quién lo puso: una corrección manual no la pisa una importación. */
+    illustratorBy: origin("illustrator_by"),
     excluded: boolean("excluded").notNull().default(false),
     origin: origin("origin").notNull(),
   },

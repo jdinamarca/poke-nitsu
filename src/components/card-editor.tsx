@@ -121,6 +121,7 @@ export function CardActions({ card }: { card: CardDetail }) {
             action={(data) =>
               updateCard(card.id, {
                 number: String(data.get("number")),
+                illustrator: String(data.get("illustrator")),
                 names: Object.fromEntries(
                   card.editions.map((e) => [e.language, String(data.get(`name-${e.language}`))]),
                 ),
@@ -132,6 +133,9 @@ export function CardActions({ card }: { card: CardDetail }) {
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Número">
                 <input name="number" required defaultValue={card.number} />
+              </Field>
+              <Field label="Ilustrador">
+                <input name="illustrator" defaultValue={card.illustrator ?? ""} />
               </Field>
               {card.editions.map((e) => (
                 <Field key={e.language} label={`Nombre en ${languageLabel(e.language).toLowerCase()}`}>

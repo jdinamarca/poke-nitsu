@@ -48,14 +48,18 @@ export async function addCard(input: manual.CardInput) {
 
 export async function updateCard(
   cardId: number,
-  input: { number: string; names: Record<string, string> },
+  input: { number: string; illustrator?: string; names: Record<string, string> },
 ) {
   return run(() =>
     manual.updateCard(
       getDb(),
       id.parse(cardId),
       z
-        .object({ number: z.string().max(50), names: z.record(z.string(), z.string().max(200)) })
+        .object({
+          number: z.string().max(50),
+          illustrator: z.string().max(200).optional(),
+          names: z.record(z.string(), z.string().max(200)),
+        })
         .parse(input),
     ),
   );

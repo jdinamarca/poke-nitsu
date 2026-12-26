@@ -40,6 +40,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       quantity: s.collectionEntries.quantity,
       variant: s.variants,
       number: s.cards.number,
+      illustrator: s.cards.illustrator,
       set: s.sets,
       series: s.series,
     })
@@ -93,6 +94,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
           ...Object.values(row.series.names),
           row.series.code,
           ...numberForms(row.number),
+          row.illustrator,
           row.set.releaseDate?.slice(0, 4),
           REGION_LABELS[region],
           region,

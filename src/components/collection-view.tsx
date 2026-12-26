@@ -97,7 +97,7 @@ export function CollectionView({ tiles, status, narrowed, initialQuery, resetHre
               autoCorrect="off"
               autoCapitalize="none"
               spellCheck={false}
-              placeholder="Expansión, código, número, año, idioma…"
+              placeholder="Expansión, código, número, ilustrador…"
               aria-describedby="buscar-ayuda"
               value={query}
               onChange={(event) => search(event.target.value)}

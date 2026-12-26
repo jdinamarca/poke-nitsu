@@ -43,6 +43,9 @@ async function Detail({ params }: Pick<PageProps<"/carta/[id]">, "params">) {
           {card.seriesName}, {REGION_LABELS[card.region]}
           {card.releaseDate && `, ${card.releaseDate.slice(0, 4)}`}
         </p>
+        {card.illustrator && (
+          <p className="text-sm text-muted-foreground">Ilustración de {card.illustrator}</p>
+        )}
         {card.excluded && (
           <p className="mt-3 rounded-md bg-accent px-3 py-2 text-sm font-medium">
             Excluiste esta carta: no cuenta en ningún master set.

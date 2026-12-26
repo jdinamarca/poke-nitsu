@@ -69,6 +69,7 @@ Una fila por variante. `data/catalog-template.csv` es un ejemplo con datos inven
 | `ereader_code` | Opcional |
 | `misprint` | `yes` si es un error de impresión; no cuenta salvo que `counts` sea `yes` |
 | `counts` | `no` para que la variante no cuente en los master sets |
+| `illustrator` | Opcional; la columna puede faltar. Debe coincidir en todas las filas de la carta |
 
 Para resolver una diferencia de `catalog:diff`, agrega al CSV la variante de TCGdex: con
 `counts` en `no` si sobra, o vacío si es correcta.

@@ -240,3 +240,36 @@ describe("las correcciones sobreviven a una importación", () => {
     expect((await titles(card.id)).sort()).toEqual(["Holo", "Normal, patrón Cosmos", "Reverse"]);
   });
 });
+
+describe("ilustrador", () => {
+  const withIllustrator = (name: string) =>
+    fakeTcgdex((r) => {
+      const card = r["fr/cards/swsh7-125"] as TcgdexCard;
+      r["fr/cards/swsh7-125"] = { ...card, illustrator: name };
+    });
+  const illustrator = async () => (await reload((await findCard("swsh7", "125")).id)).illustrator;
+
+  it("lo toma de TCGdex, de cualquier idioma, y lo actualiza al reimportar", async () => {
+    await importFromTcgdex(db, withIllustrator("Kagemaru Himeno"));
+    expect(await illustrator()).toBe("Kagemaru Himeno");
+    await importFromTcgdex(db, withIllustrator("Otra persona"));
+    expect(await illustrator()).toBe("Otra persona");
+  });
+
+  it("una corrección manual sobrevive a la importación; vacía lo quita", async () => {
+    await importFromTcgdex(db, withIllustrator("Kagemaru Himeno"));
+    const card = await findCard("swsh7", "125");
+    await updateCard(db, card.id, { number: "125", illustrator: " Aya Kusube ", names: {} });
+    await importFromTcgdex(db, withIllustrator("Kagemaru Himeno"));
+    expect(await illustrator()).toBe("Aya Kusube");
+    await updateCard(db, card.id, { number: "125", illustrator: "", names: {} });
+    expect(await illustrator()).toBeNull();
+  });
+
+  it("se puede buscar por él", async () => {
+    await importFromTcgdex(db, withIllustrator("Kagemaru Himeno"));
+    const catalog = await loadCatalog(db);
+    const found = catalog.filter((v) => v.searchText.split(" ").includes("himeno"));
+    expect(found.map((v) => `${v.set.key} ${v.number}`)).toContain("international.swsh7 125");
+  });
+});

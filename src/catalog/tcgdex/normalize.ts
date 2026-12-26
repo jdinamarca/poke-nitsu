@@ -41,6 +41,7 @@ export function normalizeCatalog({ cards, sets }: FetchedCatalog): CatalogCard[]
           releaseDate: reference.set.releaseDate ?? null,
         },
         number: normalizeNumber(reference.data.localId),
+        illustrator: own.map((e) => e.data.illustrator?.trim()).find(Boolean) ?? null,
         editions: own.map(({ language, data }) => ({
           language: language.code,
           name: data.name,
