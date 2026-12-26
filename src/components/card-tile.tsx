@@ -20,6 +20,8 @@ export type CardTileProps = {
   language: string;
   images: CardImageSource[];
   wish: Wish | null;
+  /** Dónde están las copias de esta carta, en cualquier idioma. */
+  locations: string[];
   /** Idiomas, distintos del mostrado, en los que ya la tengo. */
   otherLanguages: string[];
 };
@@ -56,6 +58,12 @@ export function CardTile(props: CardTileProps) {
         {props.otherLanguages.length > 0 && (
           <p className="mb-1.5 text-sm leading-snug font-medium text-primary">
             La tienes en {props.otherLanguages.map((l) => languageLabel(l).toLowerCase()).join(", ")}
+          </p>
+        )}
+        {props.locations.length > 0 && (
+          <p className="mb-1.5 text-sm leading-snug text-muted-foreground">
+            En {props.locations[0]}
+            {props.locations.length > 1 && ` y ${props.locations.length - 1} más`}
           </p>
         )}
         {wish.wish && (

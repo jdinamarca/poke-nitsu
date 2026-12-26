@@ -1,8 +1,9 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, isNotNull } from "drizzle-orm";
 import { displayName, REGION_LABELS, variantTitle } from "@/catalog/labels";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 import type { Region } from "@/db/schema";
+import { formatLocation } from "@/collection/location";
 import { type CardImageSource, imageCandidates } from "@/images/candidates";
 import { listLocalImages, localImageUrl } from "@/images/local";
 import { numberForms, searchText } from "./search";
@@ -15,6 +16,8 @@ export type Printing = {
   images: CardImageSource[];
   quantity: number;
   wish: Wish | null;
+  /** Dónde están sus copias: "Binder 1, página 3, bolsillo 5". */
+  locations: string[];
 };
 export type Wish = { priority: number; maxPrice: number | null; currency: s.Currency };
 
@@ -66,6 +69,18 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       ),
     )
     .orderBy(asc(s.sets.releaseDate), asc(s.sets.id), asc(s.cards.id), asc(s.variants.id));
+
+  const placed = await db
+    .select({
+      printingId: s.copies.printingId,
+      binder: s.copies.binder,
+      page: s.copies.page,
+      pocket: s.copies.pocket,
+    })
+    .from(s.copies)
+    .where(isNotNull(s.copies.binder))
+    .orderBy(asc(s.copies.binder), asc(s.copies.page), asc(s.copies.pocket));
+  const locations = Map.groupBy(placed, (copy) => copy.printingId);
 
   const images = await listLocalImages();
   const imagesByCard = new Map<number, Map<string, string | null>>();
@@ -125,6 +140,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       ),
       quantity: row.quantity ?? 0,
       wish: row.wish,
+      locations: (locations.get(row.printingId) ?? []).map((copy) => formatLocation(copy)!),
     });
   }
   const byNumber = new Intl.Collator("en", { numeric: true });

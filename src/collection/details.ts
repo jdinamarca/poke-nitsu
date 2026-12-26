@@ -2,7 +2,7 @@ import { and, count, eq, isNotNull, sum } from "drizzle-orm";
 import { z } from "zod";
 import type { Db, Tx } from "@/db/client";
 import * as s from "@/db/schema";
-import { CONDITIONS, CURRENCIES } from "@/db/schema";
+import { ACQUISITIONS, CONDITIONS, CURRENCIES } from "@/db/schema";
 import { UserError } from "./errors";
 
 /** Vacío se guarda como null. */
@@ -18,16 +18,35 @@ const money = z
   .max(9_999_999_999, "El precio es demasiado alto.")
   .nullable();
 
-export const copyInputSchema = z.object({
-  condition: z.enum(CONDITIONS).nullable(),
-  grader: optionalText(50),
-  grade: optionalText(20),
-  price: money,
-  currency: z.enum(CURRENCIES),
-  purchasedOn: z.union([z.iso.date(), z.null()], "La fecha no es válida."),
-  location: optionalText(200),
-  notes: optionalText(1000),
-});
+const position = (what: string) =>
+  z
+    .number(`${what} debe ser un número.`)
+    .int(`${what} debe ser un número entero.`)
+    .min(1, `${what} empieza en 1.`)
+    .max(999, `${what} es demasiado alto.`)
+    .nullable();
+
+/** El precio solo vale para una compra, y "a cambio de" solo para un intercambio. */
+export const copyInputSchema = z
+  .object({
+    condition: z.enum(CONDITIONS).nullable(),
+    grader: optionalText(50),
+    grade: optionalText(20),
+    acquisition: z.enum(ACQUISITIONS).nullable(),
+    price: money,
+    currency: z.enum(CURRENCIES),
+    tradedFor: optionalText(300),
+    purchasedOn: z.union([z.iso.date(), z.null()], "La fecha no es válida."),
+    binder: optionalText(100),
+    page: position("La página"),
+    pocket: position("El bolsillo"),
+    notes: optionalText(1000),
+  })
+  .transform((copy) => ({
+    ...copy,
+    price: copy.acquisition === null || copy.acquisition === "purchase" ? copy.price : null,
+    tradedFor: copy.acquisition === "trade" ? copy.tradedFor : null,
+  }));
 export type CopyInput = z.input<typeof copyInputSchema>;
 
 export const wishInputSchema = z.object({
@@ -139,4 +158,14 @@ export async function loadInvestment(db: Db) {
     .groupBy(s.copies.currency)
     .orderBy(s.copies.currency);
   return rows;
+}
+
+/** Carpetas ya usadas, para sugerirlas al describir otra copia. */
+export async function loadBinders(db: Db) {
+  const rows = await db
+    .selectDistinct({ binder: s.copies.binder })
+    .from(s.copies)
+    .where(isNotNull(s.copies.binder))
+    .orderBy(s.copies.binder);
+  return rows.map((row) => row.binder!);
 }

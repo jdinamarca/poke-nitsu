@@ -51,7 +51,7 @@ export function VariantSection({ card, variant }: { card: CardDetail; variant: V
         })}
       </ul>
       {variant.printings.map((printing) => (
-        <PrintingDetails key={printing.id} printing={printing} />
+        <PrintingDetails key={printing.id} printing={printing} binders={card.binders} />
       ))}
       {editing ? (
         <div className="mt-5 rounded-lg bg-card p-4">
