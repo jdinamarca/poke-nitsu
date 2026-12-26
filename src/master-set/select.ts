@@ -14,6 +14,8 @@ export type Item = {
   ownedLanguages: string[];
   /** En "Cartas distintas", la suma de todos los idiomas. */
   copies: number;
+  /** Si la impresión mostrada está en la lista de deseos. */
+  wished: boolean;
   /** Lo de la variante más idioma y nombre de las impresiones que representa. */
   searchText: string;
 };
@@ -34,7 +36,11 @@ function itemsOf(
   return catalog.flatMap((variant): Item[] => {
     const shown = variant.printings
       .filter((p) => !language || p.language === language)
-      .sort((a, b) => displayRank(a.language) - displayRank(b.language));
+      // La deseada primero: en "Cartas distintas" representa a la variante.
+      .sort(
+        (a, b) =>
+          Number(!a.wish) - Number(!b.wish) || displayRank(a.language) - displayRank(b.language),
+      );
     if (masterSet === "all") {
       return shown.map((printing) => ({
         key: `p${printing.id}`,
@@ -43,6 +49,7 @@ function itemsOf(
         owned: printing.quantity > 0,
         ownedLanguages: printing.quantity > 0 ? [printing.language] : [],
         copies: printing.quantity,
+        wished: printing.wish !== null,
         searchText: itemSearchText(variant, [printing]),
       }));
     }
@@ -57,6 +64,7 @@ function itemsOf(
         owned: ownedLanguages.length > 0,
         ownedLanguages,
         copies: variant.printings.reduce((sum, p) => sum + p.quantity, 0),
+        wished: shown[0].wish !== null,
         searchText: itemSearchText(variant, shown),
       },
     ];

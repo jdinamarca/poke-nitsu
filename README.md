@@ -26,6 +26,11 @@ en tu terminal.
 - **Buscar:** escribe expansión, código, número, año, región, idioma o variante (`neo 49`, `mcdonalds 2024 es`).
   No importan tildes, mayúsculas ni orden; se combina con los filtros. Con teclado, `/` abre el buscador,
   `Esc` lo borra y basta con escribir tras marcar una carta para buscar la siguiente.
+- **Copias:** en la ficha de una carta, cada copia puede llevar condición, gradeo, precio, fecha de compra,
+  dónde está y notas. La colección muestra lo invertido. Una copia con detalles no se borra con «−»:
+  se quita con «Eliminar copia».
+- **Lista de deseos:** la estrella de cada carta la agrega; en la ficha se fija la prioridad y el precio
+  máximo. El filtro «En deseos» las reúne, y la ficha enlaza búsquedas de precio en TCGplayer y Cardmarket.
   "La tengo" registra una copia en el idioma que se muestra.
 - **Detalle:** abre una carta para registrar copias en otro idioma, o para corregir,
   excluir o agregar variantes.

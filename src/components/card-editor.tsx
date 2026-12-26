@@ -13,10 +13,12 @@ import {
 import { languageLabel } from "@/catalog/labels";
 import type { CardDetail } from "@/collection/load";
 import { ActionButton } from "./action-button";
+import { PrintingDetails } from "./copy-details";
 import { EditForm } from "./edit-form";
 import { SavedQuantity } from "./quantity-control";
 import { Button } from "./ui/button";
 import { Field, readVariant, VariantFields } from "./variant-fields";
+import { SavedWish } from "./wish-button";
 
 type Variant = CardDetail["variants"][number];
 
@@ -33,17 +35,24 @@ export function VariantSection({ card, variant }: { card: CardDetail; variant: V
         </p>
       )}
       <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {variant.printings.map((printing) => (
-          <li key={printing.id} className="flex flex-col justify-end">
-            <p className="mb-1 text-sm">{languageLabel(printing.language)}</p>
-            <SavedQuantity
-              printingId={printing.id}
-              quantity={printing.quantity}
-              label={`${card.name} ${card.number}, ${variant.title}, ${languageLabel(printing.language)}`}
-            />
-          </li>
-        ))}
+        {variant.printings.map((printing) => {
+          const label = `${card.name} ${card.number}, ${variant.title}, ${languageLabel(printing.language)}`;
+          return (
+            <li key={printing.id} className="flex flex-col justify-end">
+              <p className="mb-1 text-sm">{languageLabel(printing.language)}</p>
+              <div className="flex items-start gap-1.5">
+                <div className="min-w-0 flex-1">
+                  <SavedQuantity printingId={printing.id} quantity={printing.quantity} label={label} />
+                </div>
+                <SavedWish printingId={printing.id} wish={printing.wish} label={label} />
+              </div>
+            </li>
+          );
+        })}
       </ul>
+      {variant.printings.map((printing) => (
+        <PrintingDetails key={printing.id} printing={printing} />
+      ))}
       {editing ? (
         <div className="mt-5 rounded-lg bg-card p-4">
           <EditForm

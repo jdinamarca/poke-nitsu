@@ -6,7 +6,9 @@ import {
   foreignKey,
   integer,
   jsonb,
+  numeric,
   pgEnum,
+  smallint,
   pgTable,
   text,
   timestamp,
@@ -169,4 +171,55 @@ export const collectionEntries = pgTable(
       .defaultNow(),
   },
   (t) => [check("quantity_positive", sql`${t.quantity} > 0`)],
+);
+
+export const CONDITIONS = ["nm", "lp", "mp", "hp", "dmg"] as const;
+export const CURRENCIES = ["CLP", "USD", "EUR", "JPY"] as const;
+export type Condition = (typeof CONDITIONS)[number];
+export type Currency = (typeof CURRENCIES)[number];
+const money = (name: string) => numeric(name, { precision: 12, scale: 2, mode: "number" });
+
+/**
+ * Detalles de una copia. La cantidad sigue en collection_entries: no todas las copias
+ * tienen detalles, pero nunca hay más detalles que copias.
+ */
+export const copies = pgTable(
+  "copies",
+  {
+    id: id(),
+    printingId: integer("printing_id")
+      .notNull()
+      .references(() => printings.id, { onDelete: "cascade" }),
+    condition: text("condition").$type<Condition>(),
+    /** PSA, BGS, CGC…; null si no está gradeada. */
+    grader: text("grader"),
+    grade: text("grade"),
+    price: money("price"),
+    currency: text("currency").$type<Currency>().notNull().default("CLP"),
+    purchasedOn: date("purchased_on"),
+    location: text("location"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [check("copies_price_positive", sql`${t.price} >= 0`)],
+);
+
+/** Lista de deseos: una impresión (variante e idioma) que quiero conseguir. */
+export const wishes = pgTable(
+  "wishes",
+  {
+    printingId: integer("printing_id")
+      .primaryKey()
+      .references(() => printings.id, { onDelete: "cascade" }),
+    /** 1 alta, 2 media, 3 baja. */
+    priority: smallint("priority").notNull().default(2),
+    maxPrice: money("max_price"),
+    currency: text("currency").$type<Currency>().notNull().default("CLP"),
+    note: text("note"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check("wishes_priority", sql`${t.priority} between 1 and 3`),
+    check("wishes_max_price_positive", sql`${t.maxPrice} >= 0`),
+  ],
 );

@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { CollectionView, type Tile } from "@/components/collection-view";
 import { FilterBar } from "@/components/filter-bar";
 import { ProgressStrip, ProgressText } from "@/components/progress";
+import { loadInvestment } from "@/collection/details";
+import { formatMoney } from "@/components/money";
 import { getDb } from "@/db/app";
 import {
   filterOptions,
@@ -27,7 +29,7 @@ export default function CollectionPage({ searchParams }: PageProps<"/">) {
 
 async function Collection({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
   const params = await searchParams;
-  const catalog = await loadCatalog(getDb());
+  const [catalog, investment] = await Promise.all([loadCatalog(getDb()), loadInvestment(getDb())]);
   if (catalog.length === 0) return <EmptyCatalog />;
 
   const options = filterOptions(catalog);
@@ -42,6 +44,17 @@ async function Collection({ searchParams }: Pick<PageProps<"/">, "searchParams">
           Tienes <ProgressText progress={view.overall} />
         </p>
         <ProgressStrip items={view.everything} />
+        {investment.length > 0 && (
+          <p className="mt-2 text-sm">
+            Invertido:{" "}
+            <span className="font-medium tabular-nums">
+              {investment.map((i) => formatMoney(i.total, i.currency)).join(" + ")}
+            </span>{" "}
+            <span className="text-muted-foreground">
+              (las copias con precio: {investment.reduce((n, i) => n + i.copies, 0)})
+            </span>
+          </p>
+        )}
         <p className="mt-2 max-w-prose text-sm text-muted-foreground">
           El total corresponde a tu catálogo. Si falta una carta,{" "}
           <Link href="/agregar" className="underline underline-offset-4">
@@ -63,11 +76,13 @@ async function Collection({ searchParams }: Pick<PageProps<"/">, "searchParams">
   );
 }
 
-function toTile({ key, variant, printing, owned, copies, ownedLanguages, searchText }: Item): Tile {
+function toTile(item: Item): Tile {
+  const { key, variant, printing, owned, copies, wished, ownedLanguages, searchText } = item;
   return {
     key,
     owned,
     copies,
+    wished,
     region: variant.region,
     series: variant.series,
     searchText,
@@ -75,6 +90,7 @@ function toTile({ key, variant, printing, owned, copies, ownedLanguages, searchT
       cardId: variant.cardId,
       printingId: printing.id,
       quantity: printing.quantity,
+      wish: printing.wish,
       name: printing.name ?? variant.printings.find((p) => p.name)?.name ?? "Eevee",
       setName: variant.set.name,
       number: variant.number,

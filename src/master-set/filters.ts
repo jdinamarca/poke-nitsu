@@ -3,7 +3,7 @@ import type { Region } from "@/db/schema";
 import type { CatalogVariant } from "./load";
 
 export type MasterSet = "distinct" | "all";
-export type Status = "owned" | "missing" | "repeated";
+export type Status = "owned" | "missing" | "repeated" | "wished";
 export type Filters = {
   masterSet: MasterSet;
   region: Region | null;
@@ -30,7 +30,7 @@ const PARAMS = {
 } as const satisfies Record<keyof Filters, string>;
 /** La búsqueda por texto se filtra en el navegador; aquí solo viaja en la dirección. */
 export const SEARCH_PARAM = "q";
-const STATUS = { tengo: "owned", faltan: "missing", repetidas: "repeated" } as const;
+const STATUS = { tengo: "owned", faltan: "missing", repetidas: "repeated", deseos: "wished" } as const;
 
 export const NO_FILTERS = {
   region: null,
@@ -40,9 +40,13 @@ export const NO_FILTERS = {
   status: null,
 } satisfies Omit<Filters, "masterSet">;
 
-/** Las tengo, me faltan o tengo más de una copia: lo que sobra para cambiar. */
-export function hasStatus(item: { owned: boolean; copies: number }, status: Status | null) {
+/** Las tengo, me faltan, tengo más de una copia (para cambiar) o están en mi lista de deseos. */
+export function hasStatus(
+  item: { owned: boolean; copies: number; wished: boolean },
+  status: Status | null,
+) {
   if (status === "repeated") return item.copies > 1;
+  if (status === "wished") return item.wished;
   return !status || item.owned === (status === "owned");
 }
 

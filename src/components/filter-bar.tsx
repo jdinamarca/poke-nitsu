@@ -96,6 +96,7 @@ export function FilterBar({ filters: saved, options }: { filters: Filters; optio
             ["owned", "Las tengo"],
             ["missing", "Me faltan"],
             ["repeated", "Repetidas"],
+            ["wished", "En deseos"],
           ]}
           onChange={(status) => apply({ status: status as Filters["status"] })}
         />

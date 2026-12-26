@@ -14,7 +14,9 @@ export type Printing = {
   /** La de este idioma y, por si falta o no carga, la de otro. */
   images: CardImageSource[];
   quantity: number;
+  wish: Wish | null;
 };
+export type Wish = { priority: number; maxPrice: number | null; currency: s.Currency };
 
 /** Una carta con una variante: la unidad que se cuenta en "Cartas distintas". */
 export type CatalogVariant = {
@@ -38,6 +40,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       printingId: s.printings.id,
       edition: s.cardEditions,
       quantity: s.collectionEntries.quantity,
+      wish: { priority: s.wishes.priority, maxPrice: s.wishes.maxPrice, currency: s.wishes.currency },
       variant: s.variants,
       number: s.cards.number,
       illustrator: s.cards.illustrator,
@@ -51,6 +54,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
     .innerJoin(s.sets, eq(s.sets.id, s.cards.setId))
     .innerJoin(s.series, eq(s.series.id, s.sets.seriesId))
     .leftJoin(s.collectionEntries, eq(s.collectionEntries.printingId, s.printings.id))
+    .leftJoin(s.wishes, eq(s.wishes.printingId, s.printings.id))
     .where(
       and(
         eq(s.cards.excluded, false),
@@ -115,6 +119,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
         row.edition.language,
       ),
       quantity: row.quantity ?? 0,
+      wish: row.wish,
     });
   }
   const byNumber = new Intl.Collator("en", { numeric: true });

@@ -7,6 +7,7 @@ import { CardActions, VariantSection } from "@/components/card-editor";
 import { CardImage } from "@/components/card-image";
 import { CollectionLink } from "@/components/collection-link";
 import { getDb } from "@/db/app";
+import type { CardDetail } from "@/collection/load";
 
 export const metadata: Metadata = { title: "Carta" };
 
@@ -46,6 +47,7 @@ async function Detail({ params }: Pick<PageProps<"/carta/[id]">, "params">) {
         {card.illustrator && (
           <p className="text-sm text-muted-foreground">Ilustración de {card.illustrator}</p>
         )}
+        <PriceLinks card={card} />
         {card.excluded && (
           <p className="mt-3 rounded-md bg-accent px-3 py-2 text-sm font-medium">
             Excluiste esta carta: no cuenta en ningún master set.
@@ -59,5 +61,31 @@ async function Detail({ params }: Pick<PageProps<"/carta/[id]">, "params">) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** Búsquedas en tiendas: el precio cambia y no se guarda aquí. */
+function PriceLinks({ card }: { card: CardDetail }) {
+  const query = `${card.name} ${card.setName} ${card.number}`;
+  const tcgplayer = card.region === "japan" ? "pokemon-japan" : "pokemon";
+  const links = [
+    ["TCGplayer", `https://www.tcgplayer.com/search/${tcgplayer}/product?q=${encodeURIComponent(query)}`],
+    [
+      "Cardmarket",
+      `https://www.cardmarket.com/es/Pokemon/Products/Search?searchString=${encodeURIComponent(`${card.name} ${card.setName}`)}`,
+    ],
+  ];
+  return (
+    <p className="mt-2 text-sm">
+      Buscar precio en{" "}
+      {links.map(([name, href], index) => (
+        <span key={name}>
+          {index > 0 && " o "}
+          <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            {name}
+          </a>
+        </span>
+      ))}
+    </p>
   );
 }

@@ -17,6 +17,7 @@ export type Tile = {
   card: CardTileProps;
   owned: boolean;
   copies: number;
+  wished: boolean;
   region: Region;
   series: { key: string; name: string };
   searchText: string;
@@ -193,6 +194,8 @@ function NoResults(props: {
             ? "Tienes todas las cartas de esta selección."
             : props.status === "repeated"
               ? "No tienes más de una copia de ninguna carta de esta selección."
+              : props.status === "wished"
+                ? "Tu lista de deseos no tiene cartas de esta selección. Usa la estrella de cada carta."
             : props.searching
               ? "Revisa lo escrito o prueba con menos palabras."
               : "Prueba con otra combinación."}
