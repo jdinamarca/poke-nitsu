@@ -89,7 +89,7 @@ describe("detalles de las copias", () => {
 
 describe("lista de deseos", () => {
   const view = async (filters = {}) =>
-    selectMasterSet(await loadCatalog(db), { masterSet: "distinct", ...NO_FILTERS, ...filters });
+    selectMasterSet(await loadCatalog(db), { masterSet: "distinct", cameos: null, ...NO_FILTERS, ...filters });
 
   it("agrega, actualiza y quita; el filtro muestra la impresión deseada", async () => {
     const { id } = await printing("es");

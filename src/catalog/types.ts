@@ -8,6 +8,8 @@ export type CatalogCard = {
   set: { code: string; names: Names; releaseDate: string | null };
   number: string;
   illustrator?: string | null;
+  /** true: cameo. Ausente o false no quita una marca existente. */
+  cameo?: boolean;
   editions: { language: string; name: string | null; imageUrl: string | null }[];
   variants: {
     attributes: VariantAttributes;

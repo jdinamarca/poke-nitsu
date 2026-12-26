@@ -41,9 +41,10 @@ export const cardInputSchema = z.object({
   ]),
   number: text.min(1, "Escribe el número de la carta."),
   name: text.min(1, "Escribe el nombre de la carta."),
+  cameo: z.boolean().default(false),
   variant: variantInputSchema,
 });
-export type CardInput = z.infer<typeof cardInputSchema>;
+export type CardInput = z.input<typeof cardInputSchema>;
 
 /** Agrega una carta con su primera variante. Devuelve su id. */
 export function addCard(db: Db, input: CardInput) {
@@ -57,7 +58,7 @@ export function addCard(db: Db, input: CardInput) {
     if (existing) throw duplicateCard(set, number, existing.excluded);
     const [card] = await tx
       .insert(s.cards)
-      .values({ setId: set.id, number, origin: "manual" })
+      .values({ setId: set.id, number, cameo: input.cameo ?? false, origin: "manual" })
       .returning();
     await insertVariant(tx, card.id, set.region, input.variant);
     await tx

@@ -76,6 +76,8 @@ export const cards = pgTable(
     illustrator: text("illustrator"),
     /** Quién lo puso: una corrección manual no la pisa una importación. */
     illustratorBy: origin("illustrator_by"),
+    /** Eevee aparece en la ilustración sin ser el Pokémon de la carta. */
+    cameo: boolean("cameo").notNull().default(false),
     excluded: boolean("excluded").notNull().default(false),
     origin: origin("origin").notNull(),
   },

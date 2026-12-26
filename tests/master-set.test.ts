@@ -63,7 +63,7 @@ async function own(setCode: string, language: string, type = "normal", quantity 
   await db.insert(s.collectionEntries).values({ printingId: printing.id, quantity });
 }
 const view = async (filters: Partial<Filters> = {}) =>
-  selectMasterSet(await loadCatalog(db), { masterSet: "distinct", ...NO_FILTERS, ...filters });
+  selectMasterSet(await loadCatalog(db), { masterSet: "distinct", cameos: null, ...NO_FILTERS, ...filters });
 const summary = (items: Awaited<ReturnType<typeof view>>["items"]) =>
   items.map((i) => `${i.variant.set.name} ${i.variant.title} ${i.printing.language}`);
 
@@ -183,16 +183,16 @@ describe("filtros en la dirección", () => {
     const all = await options();
     const filters: Filters = {
       masterSet: "all", region: "international", series: "international.swsh",
-      set: "international.swsh7", language: "es", status: "missing",
+      set: "international.swsh7", language: "es", status: "missing", cameos: "only",
     };
     const query = filtersToQuery(filters);
     expect(parseFilters(Object.fromEntries(new URLSearchParams(query)), all)).toEqual(filters);
-    expect(filtersToQuery({ masterSet: "distinct", ...NO_FILTERS })).toBe("");
+    expect(filtersToQuery({ masterSet: "distinct", cameos: null, ...NO_FILTERS })).toBe("");
   });
 
   it("ignora valores desconocidos, repetidos o contradictorios", async () => {
     const all = await options();
-    const empty = { masterSet: "distinct", ...NO_FILTERS };
+    const empty = { masterSet: "distinct", cameos: null, ...NO_FILTERS };
     expect(
       parseFilters(
         { ms: "x", region: "luna", serie: "x", set: ["a", "b"], lang: "xx", estado: "toString" },

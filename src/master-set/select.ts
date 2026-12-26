@@ -1,5 +1,5 @@
 import { LANGUAGES } from "@/catalog/tcgdex/languages";
-import { type Filters, hasStatus, type MasterSet } from "./filters";
+import { type Filters, hasStatus, inCameoMode, type MasterSet } from "./filters";
 import { languageLabel } from "@/catalog/labels";
 import type { CatalogVariant, Printing } from "./load";
 import { searchText } from "./search";
@@ -86,7 +86,8 @@ export const progressOf = (items: { owned: boolean }[]): Progress => ({
 export const percentage = ({ owned, total }: Progress) =>
   total === 0 ? 0 : Math.floor((owned / total) * 100);
 
-export function selectMasterSet(catalog: CatalogVariant[], filters: Filters) {
+export function selectMasterSet(all: CatalogVariant[], filters: Filters) {
+  const catalog = all.filter((v) => inCameoMode(v.cameo, filters.cameos));
   const everything = itemsOf(catalog, filters.masterSet, null);
   const selected = itemsOf(
     catalog.filter(

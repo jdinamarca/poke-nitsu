@@ -10,6 +10,7 @@ import {
 } from "../variant";
 import type { TcgdexCard } from "./client";
 import type { FetchedCatalog } from "./fetch";
+import { isCameo } from "./cameos";
 import { isNamedEevee, LANGUAGES } from "./languages";
 
 const POCKET_SERIES = "tcgp";
@@ -17,9 +18,10 @@ const POCKET_SERIES = "tcgp";
 /** Convierte lo descargado en cartas del catálogo, descartando lo que queda fuera de alcance. */
 export function normalizeCatalog({ cards, sets }: FetchedCatalog): CatalogCard[] {
   return cards.flatMap((card) => {
+    const cameo = isCameo(card.id);
     const editions = LANGUAGES.flatMap((language) => {
       const data = card.editions.get(language.code);
-      if (!data || !isEeveeEdition(language.code, data)) return [];
+      if (!data || !(cameo || isEeveeEdition(language.code, data))) return [];
       const set = sets.get(`${language.code}/${data.set.id}`)!;
       return set.serie.id === POCKET_SERIES ? [] : [{ language, data, set }];
     });
@@ -41,6 +43,7 @@ export function normalizeCatalog({ cards, sets }: FetchedCatalog): CatalogCard[]
           releaseDate: reference.set.releaseDate ?? null,
         },
         number: normalizeNumber(reference.data.localId),
+        cameo,
         illustrator: own.map((e) => e.data.illustrator?.trim()).find(Boolean) ?? null,
         editions: own.map(({ language, data }) => ({
           language: language.code,

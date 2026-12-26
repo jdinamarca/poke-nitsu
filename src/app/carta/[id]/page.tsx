@@ -47,6 +47,13 @@ async function Detail({ params }: Pick<PageProps<"/carta/[id]">, "params">) {
         {card.illustrator && (
           <p className="text-sm text-muted-foreground">Ilustración de {card.illustrator}</p>
         )}
+        {card.cameo && (
+          <p className="mt-3 rounded-md bg-accent px-3 py-2 text-sm">
+            <span className="font-medium">Cameo:</span> Eevee aparece en la ilustración, pero no es
+            el Pokémon de la carta. Cuenta en el master set solo si eliges «Con cameos» o «Solo
+            cameos».
+          </p>
+        )}
         <PriceLinks card={card} />
         {card.excluded && (
           <p className="mt-3 rounded-md bg-accent px-3 py-2 text-sm font-medium">

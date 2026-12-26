@@ -35,7 +35,8 @@ async function Collection({ searchParams }: Pick<PageProps<"/">, "searchParams">
   const options = filterOptions(catalog);
   const filters = parseFilters(params, options);
   const view = selectMasterSet(catalog, filters);
-  const narrowed = filtersToQuery({ ...filters, status: null, masterSet: "distinct" }) !== "";
+  const narrowed =
+    filtersToQuery({ ...filters, status: null, masterSet: "distinct", cameos: null }) !== "";
 
   return (
     <>
@@ -94,7 +95,7 @@ function toTile(item: Item): Tile {
       name: printing.name ?? variant.printings.find((p) => p.name)?.name ?? "Eevee",
       setName: variant.set.name,
       number: variant.number,
-      title: variant.title,
+      title: variant.cameo ? `${variant.title}, cameo` : variant.title,
       language: printing.language,
       images: printing.images,
       otherLanguages: ownedLanguages.filter((l) => l !== printing.language),

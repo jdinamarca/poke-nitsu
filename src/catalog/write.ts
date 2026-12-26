@@ -29,7 +29,7 @@ async function writeCard(tx: Tx, card: CatalogCard, origin: Origin, summary: Wri
 
   const illustrator = card.illustrator || null;
   let [row] = await tx
-    .select({ id: s.cards.id, illustratorBy: s.cards.illustratorBy })
+    .select({ id: s.cards.id, illustratorBy: s.cards.illustratorBy, cameo: s.cards.cameo })
     .from(s.cards)
     .where(and(eq(s.cards.setId, setId), eq(s.cards.number, card.number)));
   if (!row) {
@@ -40,9 +40,10 @@ async function writeCard(tx: Tx, card: CatalogCard, origin: Origin, summary: Wri
         number: card.number,
         illustrator,
         illustratorBy: illustrator ? origin : null,
+        cameo: card.cameo ?? false,
         origin,
       })
-      .returning({ id: s.cards.id, illustratorBy: s.cards.illustratorBy });
+      .returning({ id: s.cards.id, illustratorBy: s.cards.illustratorBy, cameo: s.cards.cameo });
     summary.cards++;
   } else if (illustrator && (!row.illustratorBy || outranks(origin, row.illustratorBy))) {
     await tx
@@ -51,6 +52,10 @@ async function writeCard(tx: Tx, card: CatalogCard, origin: Origin, summary: Wri
       .where(eq(s.cards.id, row.id));
   }
   const cardId = row.id;
+  // La marca de cameo solo se agrega: ninguna fuente la quita.
+  if (card.cameo && !row.cameo) {
+    await tx.update(s.cards).set({ cameo: true }).where(eq(s.cards.id, cardId));
+  }
 
   const editionIds = new Map<string, number>();
   for (const edition of card.editions) {

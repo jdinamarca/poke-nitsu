@@ -30,6 +30,7 @@ export function AddCardForm({ sets, series }: SetChoices) {
           : { id: Number(setId) },
       number: text("number"),
       name: text("name"),
+      cameo: data.has("cameo"),
       variant: readVariant(data),
     };
   };
@@ -99,6 +100,10 @@ export function AddCardForm({ sets, series }: SetChoices) {
           <input name="name" required defaultValue="Eevee" />
         </Field>
       </div>
+      <label className="flex min-h-10 items-center gap-2 text-sm font-medium">
+        <input type="checkbox" name="cameo" />
+        Cameo: Eevee aparece en la ilustración, pero no es el Pokémon de la carta
+      </label>
       <h2 className="pt-2 text-lg font-semibold">Su primera variante</h2>
       <VariantFields key={region} region={region} languages={[DEFAULT_LANGUAGE[region]]} />
     </EditForm>

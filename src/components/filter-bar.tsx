@@ -59,7 +59,7 @@ export function FilterBar({ filters: saved, options }: { filters: Filters; optio
         ))}
       </fieldset>
 
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Select
           label="Región"
           all="Todas"
@@ -100,11 +100,21 @@ export function FilterBar({ filters: saved, options }: { filters: Filters; optio
           ]}
           onChange={(status) => apply({ status: status as Filters["status"] })}
         />
+        <Select
+          label="Cameos"
+          all="Sin cameos"
+          value={filters.cameos}
+          options={[
+            ["with", "Con cameos"],
+            ["only", "Solo cameos"],
+          ]}
+          onChange={(cameos) => apply({ cameos: cameos as Filters["cameos"] })}
+        />
         {hasFilters && (
           <button
             type="button"
             onClick={() => apply(NO_FILTERS)}
-            className="min-h-10 self-end justify-self-start text-sm font-medium underline underline-offset-4 lg:col-span-5"
+            className="min-h-10 self-end justify-self-start text-sm font-medium underline underline-offset-4 lg:col-span-6"
           >
             Quitar filtros
           </button>

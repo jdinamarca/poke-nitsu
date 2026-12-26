@@ -29,6 +29,10 @@ en tu terminal.
 - **Copias:** en la ficha de una carta, cada copia puede llevar condición, gradeo, precio, fecha de compra,
   dónde está y notas. La colección muestra lo invertido. Una copia con detalles no se borra con «−»:
   se quita con «Eliminar copia».
+- **Cameos:** cartas donde Eevee aparece en la ilustración sin ser el Pokémon de la carta. Por defecto no
+  cuentan; el filtro «Cameos» permite verlas junto a las demás o solas. Las de TCGdex están en
+  `src/catalog/tcgdex/cameos.ts`, cada una revisada mirando su ilustración. Las demás se agregan a mano
+  con la casilla «Cameo» o por CSV.
 - **Lista de deseos:** la estrella de cada carta la agrega; en la ficha se fija la prioridad y el precio
   máximo. El filtro «En deseos» las reúne, y la ficha enlaza búsquedas de precio en TCGplayer y Cardmarket.
   "La tengo" registra una copia en el idioma que se muestra.
@@ -75,6 +79,7 @@ Una fila por variante. `data/catalog-template.csv` es un ejemplo con datos inven
 | `misprint` | `yes` si es un error de impresión; no cuenta salvo que `counts` sea `yes` |
 | `counts` | `no` para que la variante no cuente en los master sets |
 | `illustrator` | Opcional; la columna puede faltar. Debe coincidir en todas las filas de la carta |
+| `cameo` | Opcional: `yes` si Eevee aparece en la ilustración sin ser el Pokémon de la carta |
 
 Para resolver una diferencia de `catalog:diff`, agrega al CSV la variante de TCGdex: con
 `counts` en `no` si sobra, o vacío si es correcta.

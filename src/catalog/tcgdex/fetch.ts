@@ -1,4 +1,5 @@
 import type { TcgdexCard, TcgdexClient, TcgdexSet } from "./client";
+import { CAMEOS } from "./cameos";
 import { LANGUAGES, type LanguageGroup } from "./languages";
 
 export const EEVEE_DEX_ID = 133;
@@ -22,6 +23,9 @@ export async function discoverCardIds(client: TcgdexClient) {
       for (const id of found.flat()) ids[group].add(id);
     }),
   );
+  for (const group of ["western", "asian"] as const) {
+    for (const id of CAMEOS[group]) ids[group].add(id);
+  }
   return ids;
 }
 

@@ -1,0 +1,1 @@
+ALTER TABLE "cards" ADD COLUMN "cameo" boolean DEFAULT false NOT NULL;

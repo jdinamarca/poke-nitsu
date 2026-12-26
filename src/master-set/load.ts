@@ -29,6 +29,8 @@ export type CatalogVariant = {
   series: { key: string; name: string };
   set: { key: string; name: string; releaseDate: string | null };
   printings: Printing[];
+  /** Eevee aparece en la ilustración sin ser el Pokémon de la carta. */
+  cameo: boolean;
   /** Expansión, serie, número, año, región y variante, para el buscador. */
   searchText: string;
 };
@@ -44,6 +46,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       variant: s.variants,
       number: s.cards.number,
       illustrator: s.cards.illustrator,
+      cameo: s.cards.cameo,
       set: s.sets,
       series: s.series,
     })
@@ -92,6 +95,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
           releaseDate: row.set.releaseDate,
         },
         printings: [],
+        cameo: row.cameo,
         searchText: searchText([
           ...Object.values(row.set.names),
           row.set.code,
@@ -99,6 +103,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
           row.series.code,
           ...numberForms(row.number),
           row.illustrator,
+          row.cameo ? "cameo" : null,
           row.set.releaseDate?.slice(0, 4),
           REGION_LABELS[region],
           region,
