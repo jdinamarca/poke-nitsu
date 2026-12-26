@@ -4,6 +4,7 @@ import { LANGUAGES } from "@/catalog/tcgdex/languages";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 import { imageCandidates } from "@/images/candidates";
+import { loadBinders } from "./details";
 import { listLocalImages, localImageUrl } from "@/images/local";
 
 const languageRank = (code: string) => LANGUAGES.findIndex((l) => l.code === code);
@@ -54,6 +55,7 @@ export async function loadCard(db: Db, cardId: number) {
 
   return {
     ...row.card,
+    binders: await loadBinders(db),
     region: row.set.region,
     setName: displayName(row.set.names),
     seriesName: displayName(row.series.names),

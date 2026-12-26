@@ -26,8 +26,10 @@ en tu terminal.
 - **Buscar:** escribe expansión, código, número, año, región, idioma o variante (`neo 49`, `mcdonalds 2024 es`).
   No importan tildes, mayúsculas ni orden; se combina con los filtros. Con teclado, `/` abre el buscador,
   `Esc` lo borra y basta con escribir tras marcar una carta para buscar la siguiente.
-- **Copias:** en la ficha de una carta, cada copia puede llevar condición, gradeo, precio, fecha de compra,
-  dónde está y notas. La colección muestra lo invertido. Una copia con detalles no se borra con «−»:
+- **Copias:** en la ficha de una carta, cada copia puede llevar dónde está (carpeta, página y bolsillo),
+  cómo la conseguiste (compra con lo pagado, intercambio con lo que diste, regalo o sobre), fecha,
+  condición, gradeo y notas. El recuadro de la colección muestra dónde está, y el buscador encuentra
+  por carpeta. La colección suma lo invertido en compras. Una copia con detalles no se borra con «−»:
   se quita con «Eliminar copia».
 - **Cameos:** cartas donde Eevee aparece en la ilustración sin ser el Pokémon de la carta. Por defecto no
   cuentan; el filtro «Cameos» permite verlas junto a las demás o solas. Las de TCGdex están en

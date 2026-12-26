@@ -74,7 +74,7 @@ function itemsOf(
 const itemSearchText = (variant: CatalogVariant, printings: Printing[]) =>
   searchText([
     variant.searchText,
-    ...printings.flatMap((p) => [p.language, languageLabel(p.language), p.name]),
+    ...printings.flatMap((p) => [p.language, languageLabel(p.language), p.name, ...p.locations]),
   ]);
 
 export const progressOf = (items: { owned: boolean }[]): Progress => ({

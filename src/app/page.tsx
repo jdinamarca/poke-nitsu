@@ -92,6 +92,9 @@ function toTile(item: Item): Tile {
       printingId: printing.id,
       quantity: printing.quantity,
       wish: printing.wish,
+      locations: variant.printings
+        .filter((p) => item.ownedLanguages.includes(p.language))
+        .flatMap((p) => p.locations),
       name: printing.name ?? variant.printings.find((p) => p.name)?.name ?? "Eevee",
       setName: variant.set.name,
       number: variant.number,
