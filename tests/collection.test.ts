@@ -36,7 +36,7 @@ const reload = async (id: number) => (await loadCard(db, id))!;
 const titles = async (id: number) =>
   (await reload(id)).variants.filter((v) => !v.excluded).map((v) => v.title);
 const overall = async () =>
-  selectMasterSet(await loadCatalog(db), { masterSet: "distinct", ...NO_FILTERS }).overall;
+  selectMasterSet(await loadCatalog(db), { masterSet: "distinct", cameos: null, ...NO_FILTERS }).overall;
 
 describe("cantidades", () => {
   it("marca, cambia y quita copias", async () => {

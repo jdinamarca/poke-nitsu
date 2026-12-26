@@ -3,6 +3,8 @@ import type { Region } from "@/db/schema";
 import type { CatalogVariant } from "./load";
 
 export type MasterSet = "distinct" | "all";
+/** Sin elegir: sin cameos. */
+export type CameoMode = "with" | "only";
 export type Status = "owned" | "missing" | "repeated" | "wished";
 export type Filters = {
   masterSet: MasterSet;
@@ -11,6 +13,7 @@ export type Filters = {
   set: string | null;
   language: string | null;
   status: Status | null;
+  cameos: CameoMode | null;
 };
 
 export type FilterOptions = {
@@ -27,9 +30,12 @@ const PARAMS = {
   set: "set",
   language: "lang",
   status: "estado",
+  cameos: "cameos",
 } as const satisfies Record<keyof Filters, string>;
 /** La búsqueda por texto se filtra en el navegador; aquí solo viaja en la dirección. */
 export const SEARCH_PARAM = "q";
+/** Como el master set, no es un filtro que "Quitar filtros" limpie. */
+const CAMEOS = { con: "with", solo: "only" } as const;
 const STATUS = { tengo: "owned", faltan: "missing", repetidas: "repeated", deseos: "wished" } as const;
 
 export const NO_FILTERS = {
@@ -38,7 +44,7 @@ export const NO_FILTERS = {
   set: null,
   language: null,
   status: null,
-} satisfies Omit<Filters, "masterSet">;
+} satisfies Omit<Filters, "masterSet" | "cameos">;
 
 /** Las tengo, me faltan, tengo más de una copia (para cambiar) o están en mi lista de deseos. */
 export function hasStatus(
@@ -105,6 +111,14 @@ export function availableOptions(filters: Filters, options: FilterOptions): Filt
   };
 }
 
+function wordToValue<T extends Record<string, string>>(words: T, word: string | null) {
+  return word && Object.hasOwn(words, word) ? (words[word] as T[keyof T]) : null;
+}
+
+/** Si un elemento entra según el control "Cameos". */
+export const inCameoMode = (cameo: boolean, mode: CameoMode | null) =>
+  mode === "only" ? cameo : mode === "with" || !cameo;
+
 export function parseFilters(
   params: Record<string, string | string[] | undefined>,
   options: FilterOptions,
@@ -122,6 +136,7 @@ export function parseFilters(
       set: read("set"),
       language: read("language"),
       status: status && Object.hasOwn(STATUS, status) ? STATUS[status as keyof typeof STATUS] : null,
+      cameos: wordToValue(CAMEOS, read("cameos")),
     },
     options,
   );
@@ -143,6 +158,7 @@ export function filtersToQuery(filters: Filters, search?: string | null) {
     const [word] = Object.entries(STATUS).find(([, status]) => status === filters.status)!;
     params.set(PARAMS.status, word);
   }
+  if (filters.cameos) params.set(PARAMS.cameos, filters.cameos === "with" ? "con" : "solo");
   if (search?.trim()) params.set(SEARCH_PARAM, search);
   const query = params.toString();
   return query ? `?${query}` : "";

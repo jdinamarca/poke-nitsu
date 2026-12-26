@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { importFromTcgdex } from "@/catalog/tcgdex/import";
-import { deleteCopy, loadInvestment, saveCopy, setWish } from "@/collection/details";
+import { deleteCopy, loadBinders, loadInvestment, saveCopy, setWish } from "@/collection/details";
 import { loadCard } from "@/collection/load";
 import { setQuantity } from "@/collection/record";
 import * as s from "@/db/schema";
@@ -19,7 +19,11 @@ const blank = {
   price: null,
   currency: "CLP" as const,
   purchasedOn: null,
-  location: null,
+  acquisition: null,
+  tradedFor: null,
+  binder: null,
+  page: null,
+  pocket: null,
   notes: null,
 };
 
@@ -37,12 +41,12 @@ describe("detalles de las copias", () => {
   it("describe una copia existente y, si todas tienen detalles, agrega otra", async () => {
     const { id } = await printing();
     await setQuantity(db, id, 1);
-    await saveCopy(db, id, null, { ...blank, condition: "nm", price: 25000, location: " Carpeta 1 " });
+    await saveCopy(db, id, null, { ...blank, condition: "nm", price: 25000, binder: " Carpeta 1 " });
     expect(await quantity(id)).toBe(1);
     await saveCopy(db, id, null, { ...blank, grader: "PSA", grade: "10" });
     expect(await quantity(id)).toBe(2);
     const [first] = await db.select().from(s.copies).orderBy(s.copies.id);
-    expect(first).toMatchObject({ condition: "nm", price: 25000, location: "Carpeta 1", grader: null });
+    expect(first).toMatchObject({ condition: "nm", price: 25000, binder: "Carpeta 1", grader: null });
   });
 
   it("no deja bajar la cantidad por debajo de las copias con detalles", async () => {
@@ -89,7 +93,7 @@ describe("detalles de las copias", () => {
 
 describe("lista de deseos", () => {
   const view = async (filters = {}) =>
-    selectMasterSet(await loadCatalog(db), { masterSet: "distinct", ...NO_FILTERS, ...filters });
+    selectMasterSet(await loadCatalog(db), { masterSet: "distinct", cameos: null, ...NO_FILTERS, ...filters });
 
   it("agrega, actualiza y quita; el filtro muestra la impresión deseada", async () => {
     const { id } = await printing("es");
@@ -108,5 +112,42 @@ describe("lista de deseos", () => {
   it("rechaza una prioridad fuera de rango", async () => {
     const { id } = await printing();
     await expect(setWish(db, id, { priority: 4, maxPrice: null, currency: "CLP", note: null })).rejects.toThrow();
+  });
+});
+
+describe("ubicación y adquisición", () => {
+  it("guarda carpeta, página y bolsillo, y la colección los muestra y los busca", async () => {
+    const { id } = await printing();
+    await saveCopy(db, id, null, { ...blank, binder: "Binder Eevee", page: 3, pocket: 5 });
+    const catalog = await loadCatalog(db);
+    const shown = catalog.flatMap((v) => v.printings).find((p) => p.id === id)!;
+    expect(shown.locations).toEqual(["Binder Eevee, página 3, bolsillo 5"]);
+    const { items } = selectMasterSet(catalog, { masterSet: "distinct", cameos: null, ...NO_FILTERS });
+    const item = items.find((i) => i.printing.id === id)!;
+    expect(item.searchText.split(" ")).toEqual(expect.arrayContaining(["binder", "eevee", "pagina", "3", "bolsillo", "5"]));
+  });
+
+  it("rechaza página o bolsillo inválidos", async () => {
+    const { id } = await printing();
+    await expect(saveCopy(db, id, null, { ...blank, page: 0 })).rejects.toThrow();
+    await expect(saveCopy(db, id, null, { ...blank, pocket: 2.5 })).rejects.toThrow();
+  });
+
+  it("el precio solo vale en una compra y lo entregado solo en un intercambio", async () => {
+    const { id } = await printing();
+    const trade = await saveCopy(db, id, null, { ...blank, acquisition: "trade", price: 9000, tradedFor: " Pikachu V " });
+    await saveCopy(db, id, null, { ...blank, acquisition: "purchase", price: 9000, tradedFor: "algo" });
+    const rows = await db.select().from(s.copies).orderBy(s.copies.id);
+    expect(rows.find((r) => r.id === trade)).toMatchObject({ acquisition: "trade", price: null, tradedFor: "Pikachu V" });
+    expect(rows.find((r) => r.id !== trade)).toMatchObject({ acquisition: "purchase", price: 9000, tradedFor: null });
+    expect(await loadInvestment(db)).toEqual([{ currency: "CLP", total: 9000, copies: 1 }]);
+  });
+
+  it("sugiere las carpetas ya usadas", async () => {
+    const { id } = await printing();
+    await saveCopy(db, id, null, { ...blank, binder: "Binder 2" });
+    await saveCopy(db, id, null, { ...blank, binder: "Binder 1" });
+    await saveCopy(db, id, null, { ...blank, binder: "Binder 1" });
+    expect(await loadBinders(db)).toEqual(["Binder 1", "Binder 2"]);
   });
 });

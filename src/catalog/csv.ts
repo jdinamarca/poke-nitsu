@@ -39,6 +39,7 @@ const rowSchema = z
     misprint: yesNo,
     counts: yesNo,
     illustrator: z.string().default(""),
+    cameo: z.enum(["yes", ""], "debe ser yes o vacío").default(""),
   })
   .superRefine((row, context) => {
     for (const code of row.languages) {
@@ -56,7 +57,7 @@ const rowSchema = z
 type Row = z.infer<typeof rowSchema>;
 export const CSV_COLUMNS = Object.keys(rowSchema.shape) as (keyof Row)[];
 /** Columnas que un CSV puede omitir: se agregaron después del formato original. */
-const OPTIONAL_COLUMNS: (keyof Row)[] = ["illustrator"];
+const OPTIONAL_COLUMNS: (keyof Row)[] = ["illustrator", "cameo"];
 
 export class CsvError extends Error {
   constructor(readonly problems: { line: number; message: string }[]) {
@@ -124,6 +125,7 @@ export function parseCatalogCsv(text: string): CatalogCard[] {
       return;
     }
     existing.variants.push(variant);
+    if (card.cameo) existing.cameo = true;
     if (card.illustrator) {
       if (existing.illustrator && existing.illustrator !== card.illustrator) {
         problems.push({ line, message: `el ilustrador no coincide con otra fila de ${cardKey}` });
@@ -166,6 +168,7 @@ function toCard(row: Row): CatalogCard {
     },
     number: normalizeNumber(row.number),
     illustrator: row.illustrator.trim() || null,
+    cameo: row.cameo === "yes",
     editions: row.languages.map((language) => ({
       language,
       name: row.card_name || null,

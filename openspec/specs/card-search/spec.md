@@ -6,7 +6,7 @@ Permite encontrar rápidamente cartas de la colección escribiendo texto libre, 
 ## Requirements
 
 ### Requirement: Búsqueda por texto
-El sistema SHALL filtrar los elementos de la colección por un texto libre que se compara con la expansión (en todos sus nombres), los códigos de expansión y serie, el número, el año de lanzamiento, la región, el idioma, la variante y el ilustrador.
+El sistema SHALL filtrar los elementos de la colección por un texto libre que se compara con la expansión (en todos sus nombres), los códigos de expansión y serie, el número, el año de lanzamiento, la región, el idioma, la variante, el ilustrador y la ubicación de sus copias.
 
 #### Scenario: Buscar por expansión y número
 - **WHEN** escribo "neo 49"
@@ -19,6 +19,10 @@ El sistema SHALL filtrar los elementos de la colección por un texto libre que s
 #### Scenario: Buscar por idioma
 - **WHEN** escribo "mcdonalds 2024 es" en "Todos los idiomas"
 - **THEN** veo la impresión en español de McDonald's Collection 2024
+
+#### Scenario: Buscar por carpeta
+- **WHEN** escribo "binder eevee"
+- **THEN** veo las cartas que tienen copias en la carpeta "Binder Eevee"
 
 ### Requirement: Comparación tolerante
 El sistema MUST ignorar tildes, mayúsculas, apóstrofos y el orden de las palabras, y exigir que cada palabra escrita coincida: las palabras con letras como comienzo de una palabra y los números completos.

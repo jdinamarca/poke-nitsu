@@ -76,6 +76,8 @@ export const cards = pgTable(
     illustrator: text("illustrator"),
     /** Quién lo puso: una corrección manual no la pisa una importación. */
     illustratorBy: origin("illustrator_by"),
+    /** Eevee aparece en la ilustración sin ser el Pokémon de la carta. */
+    cameo: boolean("cameo").notNull().default(false),
     excluded: boolean("excluded").notNull().default(false),
     origin: origin("origin").notNull(),
   },
@@ -176,6 +178,8 @@ export const collectionEntries = pgTable(
 export const CONDITIONS = ["nm", "lp", "mp", "hp", "dmg"] as const;
 export const CURRENCIES = ["CLP", "USD", "EUR", "JPY"] as const;
 export type Condition = (typeof CONDITIONS)[number];
+export const ACQUISITIONS = ["purchase", "trade", "gift", "pull"] as const;
+export type Acquisition = (typeof ACQUISITIONS)[number];
 export type Currency = (typeof CURRENCIES)[number];
 const money = (name: string) => numeric(name, { precision: 12, scale: 2, mode: "number" });
 
@@ -197,11 +201,21 @@ export const copies = pgTable(
     price: money("price"),
     currency: text("currency").$type<Currency>().notNull().default("CLP"),
     purchasedOn: date("purchased_on"),
-    location: text("location"),
+    /** Dónde está guardada: carpeta, página y bolsillo. */
+    binder: text("binder"),
+    page: smallint("page"),
+    pocket: smallint("pocket"),
+    acquisition: text("acquisition").$type<Acquisition>(),
+    /** Qué di a cambio, si fue un intercambio. */
+    tradedFor: text("traded_for"),
     notes: text("notes"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [check("copies_price_positive", sql`${t.price} >= 0`)],
+  (t) => [
+    check("copies_price_positive", sql`${t.price} >= 0`),
+    check("copies_page_positive", sql`${t.page} > 0`),
+    check("copies_pocket_positive", sql`${t.pocket} > 0`),
+  ],
 );
 
 /** Lista de deseos: una impresión (variante e idioma) que quiero conseguir. */
