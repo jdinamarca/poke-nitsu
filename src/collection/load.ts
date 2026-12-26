@@ -1,8 +1,10 @@
-import { asc, eq, or } from "drizzle-orm";
+import { asc, eq, inArray, or } from "drizzle-orm";
 import { displayName, variantTitle } from "@/catalog/labels";
 import { LANGUAGES } from "@/catalog/tcgdex/languages";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
+import { imageCandidates } from "@/images/candidates";
+import { listLocalImages, localImageUrl } from "@/images/local";
 
 const languageRank = (code: string) => LANGUAGES.findIndex((l) => l.code === code);
 
@@ -16,19 +18,39 @@ export async function loadCard(db: Db, cardId: number) {
     .where(eq(s.cards.id, cardId));
   if (!row) return null;
 
+  const images = await listLocalImages();
   const editions = (
     await db.select().from(s.cardEditions).where(eq(s.cardEditions.cardId, cardId))
-  ).sort((a, b) => languageRank(a.language) - languageRank(b.language));
+  )
+    .map((edition) => ({
+      ...edition,
+      imageUrl:
+        localImageUrl(images, {
+          region: row.set.region,
+          setCode: row.set.code,
+          number: row.card.number,
+          language: edition.language,
+        }) ?? edition.imageUrl,
+    }))
+    .sort((a, b) => languageRank(a.language) - languageRank(b.language));
   const variants = await db
     .select()
     .from(s.variants)
     .where(eq(s.variants.cardId, cardId))
     .orderBy(asc(s.variants.id));
   const printings = await db
-    .select({ printing: s.printings, quantity: s.collectionEntries.quantity })
+    .select({ printing: s.printings, quantity: s.collectionEntries.quantity, wish: s.wishes })
     .from(s.printings)
     .leftJoin(s.collectionEntries, eq(s.collectionEntries.printingId, s.printings.id))
+    .leftJoin(s.wishes, eq(s.wishes.printingId, s.printings.id))
     .where(eq(s.printings.cardId, cardId));
+  const copies = printings.length
+    ? await db
+        .select()
+        .from(s.copies)
+        .where(inArray(s.copies.printingId, printings.map((p) => p.printing.id)))
+        .orderBy(asc(s.copies.id))
+    : [];
 
   return {
     ...row.card,
@@ -37,7 +59,7 @@ export async function loadCard(db: Db, cardId: number) {
     seriesName: displayName(row.series.names),
     releaseDate: row.set.releaseDate,
     name: editions.find((e) => e.name)?.name ?? "Eevee",
-    imageUrl: editions.find((e) => e.imageUrl)?.imageUrl ?? null,
+    images: imageCandidates(editions),
     editions: editions.map(({ language, name, imageUrl }) => ({ language, name, imageUrl })),
     variants: variants.flatMap((variant) => {
       const own = editions.flatMap((edition) => {
@@ -48,7 +70,15 @@ export async function loadCard(db: Db, cardId: number) {
             !printing.excluded,
         );
         return match
-          ? [{ id: match.printing.id, language: edition.language, quantity: match.quantity ?? 0 }]
+          ? [
+              {
+                id: match.printing.id,
+                language: edition.language,
+                quantity: match.quantity ?? 0,
+                wish: match.wish,
+                copies: copies.filter((copy) => copy.printingId === match.printing.id),
+              },
+            ]
           : [];
       });
       // Sin impresiones es una original ya reemplazada por su corrección.

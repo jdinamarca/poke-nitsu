@@ -10,6 +10,7 @@ const cardSchema = z.object({
   name: z.string(),
   category: z.string(),
   image: z.string().nullish(),
+  illustrator: z.string().nullish(),
   dexId: z.array(z.number()).nullish(),
   set: z.object({ id: z.string(), name: z.string() }),
   variants_detailed: z

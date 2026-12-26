@@ -15,6 +15,20 @@
       "when": 1797215751215,
       "tag": "0001_excluded_printings",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798219705604,
+      "tag": "0002_card_illustrator",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798291971108,
+      "tag": "0003_copies_and_wishes",
+      "breakpoints": true
     }
   ]
 }

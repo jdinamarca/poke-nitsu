@@ -68,16 +68,23 @@ export function addCard(db: Db, input: CardInput) {
   });
 }
 
-/** Corrige el número y los nombres por idioma. */
+/** Corrige el número, el ilustrador y los nombres por idioma. */
 export function updateCard(
   db: Db,
   cardId: number,
-  input: { number: string; names: Record<string, string> },
+  input: { number: string; illustrator?: string; names: Record<string, string> },
 ) {
   return db.transaction(async (tx) => {
     const { card, set } = await getCard(tx, cardId);
     const number = parseNumber(input.number);
     if (number !== card.number) await renumber(tx, card, set, number);
+    const illustrator = input.illustrator?.trim();
+    if (illustrator !== undefined && illustrator !== (card.illustrator ?? "")) {
+      await tx
+        .update(s.cards)
+        .set({ illustrator: illustrator || null, illustratorBy: "manual" })
+        .where(eq(s.cards.id, cardId));
+    }
 
     const editions = await tx
       .select()

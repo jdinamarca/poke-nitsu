@@ -223,3 +223,21 @@ describe("conciliación", () => {
     expect((await diffSources(db)).pending).toEqual([]);
   });
 });
+
+describe("ilustrador en el CSV", () => {
+  it("es opcional, se lee por carta y manda sobre TCGdex", async () => {
+    const [card] = parseCatalogCsv(csv({ ...skies, illustrator: "Kagemaru Himeno" }, { ...skies, type: "reverse" }));
+    expect(card.illustrator).toBe("Kagemaru Himeno");
+    await writeCatalog(db, [card], "csv");
+    await writeCatalog(db, [{ ...card, illustrator: "Otra persona" }], "tcgdex");
+    await writeCatalog(db, [{ ...card, illustrator: null }], "csv");
+    const [row] = await db.select().from(s.cards);
+    expect(row).toMatchObject({ illustrator: "Kagemaru Himeno", illustratorBy: "csv" });
+  });
+
+  it("rechaza dos ilustradores distintos para la misma carta", () => {
+    expect(
+      problems(csv({ ...skies, illustrator: "A" }, { ...skies, type: "reverse", illustrator: "B" })),
+    ).toEqual([{ line: 3, message: expect.stringMatching(/ilustrador no coincide/) }]);
+  });
+});

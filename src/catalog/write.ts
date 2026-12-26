@@ -27,16 +27,28 @@ async function writeCard(tx: Tx, card: CatalogCard, origin: Origin, summary: Wri
   const seriesId = await upsertSeries(tx, card, origin);
   const setId = await upsertSet(tx, card, seriesId, origin);
 
+  const illustrator = card.illustrator || null;
   let [row] = await tx
-    .select({ id: s.cards.id })
+    .select({ id: s.cards.id, illustratorBy: s.cards.illustratorBy })
     .from(s.cards)
     .where(and(eq(s.cards.setId, setId), eq(s.cards.number, card.number)));
   if (!row) {
     [row] = await tx
       .insert(s.cards)
-      .values({ setId, number: card.number, origin })
-      .returning({ id: s.cards.id });
+      .values({
+        setId,
+        number: card.number,
+        illustrator,
+        illustratorBy: illustrator ? origin : null,
+        origin,
+      })
+      .returning({ id: s.cards.id, illustratorBy: s.cards.illustratorBy });
     summary.cards++;
+  } else if (illustrator && (!row.illustratorBy || outranks(origin, row.illustratorBy))) {
+    await tx
+      .update(s.cards)
+      .set({ illustrator, illustratorBy: origin })
+      .where(eq(s.cards.id, row.id));
   }
   const cardId = row.id;
 

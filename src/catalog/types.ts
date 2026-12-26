@@ -7,6 +7,7 @@ export type CatalogCard = {
   series: { code: string; names: Names };
   set: { code: string; names: Names; releaseDate: string | null };
   number: string;
+  illustrator?: string | null;
   editions: { language: string; name: string | null; imageUrl: string | null }[];
   variants: {
     attributes: VariantAttributes;

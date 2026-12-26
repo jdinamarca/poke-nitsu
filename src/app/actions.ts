@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { z } from "zod";
 import { UserError } from "@/collection/errors";
+import * as details from "@/collection/details";
 import * as manual from "@/collection/manual";
 import * as record from "@/collection/record";
 import { getDb } from "@/db/app";
@@ -48,14 +49,18 @@ export async function addCard(input: manual.CardInput) {
 
 export async function updateCard(
   cardId: number,
-  input: { number: string; names: Record<string, string> },
+  input: { number: string; illustrator?: string; names: Record<string, string> },
 ) {
   return run(() =>
     manual.updateCard(
       getDb(),
       id.parse(cardId),
       z
-        .object({ number: z.string().max(50), names: z.record(z.string(), z.string().max(200)) })
+        .object({
+          number: z.string().max(50),
+          illustrator: z.string().max(200).optional(),
+          names: z.record(z.string(), z.string().max(200)),
+        })
         .parse(input),
     ),
   );
@@ -75,4 +80,19 @@ export async function updateVariant(variantId: number, input: manual.VariantInpu
 
 export async function deleteVariant(variantId: number) {
   return run(() => manual.deleteVariant(getDb(), id.parse(variantId)));
+}
+
+export async function saveCopy(printingId: number, copyId: number | null, input: details.CopyInput) {
+  return run(() =>
+    details.saveCopy(getDb(), id.parse(printingId), id.nullable().parse(copyId), input),
+  );
+}
+
+export async function deleteCopy(copyId: number) {
+  return run(() => details.deleteCopy(getDb(), id.parse(copyId)));
+}
+
+/** null quita la carta de la lista de deseos. */
+export async function setWish(printingId: number, input: details.WishInput | null) {
+  return run(() => details.setWish(getDb(), id.parse(printingId), input));
 }

@@ -2,10 +2,14 @@
 
 import Link from "next/link";
 import { languageLabel } from "@/catalog/labels";
+import type { CardImageSource } from "@/images/candidates";
+import type { Wish } from "@/master-set/load";
+import { formatMoney } from "./money";
 import { CardImage } from "./card-image";
 import { ErrorText, QuantityControl, useQuantity } from "./quantity-control";
+import { PRIORITY_LABELS, useWish, WishToggle } from "./wish-button";
 
-type Props = {
+export type CardTileProps = {
   cardId: number;
   printingId: number;
   quantity: number;
@@ -14,26 +18,29 @@ type Props = {
   number: string;
   title: string;
   language: string;
-  imageUrl: string | null;
+  images: CardImageSource[];
+  wish: Wish | null;
   /** Idiomas, distintos del mostrado, en los que ya la tengo. */
   otherLanguages: string[];
 };
 
-export function CardTile(props: Props) {
+export function CardTile(props: CardTileProps) {
   const { quantity, change, error } = useQuantity(props.printingId, props.quantity);
+  const wish = useWish(props.printingId, props.wish);
   const language = languageLabel(props.language);
   const owned = quantity > 0 || props.otherLanguages.length > 0;
+  const label = `${props.name} ${props.number} de ${props.setName}, ${props.title}, ${language}`;
   return (
     <li className="flex flex-col">
       <Link href={`/carta/${props.cardId}`} className="group rounded-md">
-        <div className="pocket" data-owned={owned || !props.imageUrl}>
-          <CardImage
-            imageUrl={props.imageUrl}
-            name={props.name}
-            setName={props.setName}
-            number={props.number}
-          />
-        </div>
+        <CardImage
+          images={props.images}
+          language={props.language}
+          name={props.name}
+          setName={props.setName}
+          number={props.number}
+          missing={!owned}
+        />
         <p className="mt-2 text-sm leading-snug font-semibold group-hover:underline">
           {props.name} <span className="tabular-nums">{props.number}</span>
         </p>
@@ -51,12 +58,20 @@ export function CardTile(props: Props) {
             La tienes en {props.otherLanguages.map((l) => languageLabel(l).toLowerCase()).join(", ")}
           </p>
         )}
-        <QuantityControl
-          quantity={quantity}
-          label={`${props.name} ${props.number} de ${props.setName}, ${props.title}, ${language}`}
-          onChange={change}
-        />
+        {wish.wish && (
+          <p className="mb-1.5 text-sm leading-snug font-medium text-primary">
+            Deseada, prioridad {PRIORITY_LABELS[wish.wish.priority]}
+            {wish.wish.maxPrice !== null && `, hasta ${formatMoney(wish.wish.maxPrice, wish.wish.currency)}`}
+          </p>
+        )}
+        <div className="flex gap-1.5">
+          <div className="min-w-0 flex-1">
+            <QuantityControl quantity={quantity} label={label} onChange={change} />
+          </div>
+          <WishToggle wished={wish.wish !== null} label={label} onToggle={wish.toggle} />
+        </div>
         {error && <ErrorText>{error}</ErrorText>}
+        {wish.error && <ErrorText>{wish.error}</ErrorText>}
       </div>
     </li>
   );

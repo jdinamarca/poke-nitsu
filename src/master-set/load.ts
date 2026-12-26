@@ -1,16 +1,22 @@
 import { and, asc, eq } from "drizzle-orm";
-import { displayName, variantTitle } from "@/catalog/labels";
+import { displayName, REGION_LABELS, variantTitle } from "@/catalog/labels";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
 import type { Region } from "@/db/schema";
+import { type CardImageSource, imageCandidates } from "@/images/candidates";
+import { listLocalImages, localImageUrl } from "@/images/local";
+import { numberForms, searchText } from "./search";
 
 export type Printing = {
   id: number;
   language: string;
   name: string | null;
-  imageUrl: string | null;
+  /** La de este idioma y, por si falta o no carga, la de otro. */
+  images: CardImageSource[];
   quantity: number;
+  wish: Wish | null;
 };
+export type Wish = { priority: number; maxPrice: number | null; currency: s.Currency };
 
 /** Una carta con una variante: la unidad que se cuenta en "Cartas distintas". */
 export type CatalogVariant = {
@@ -23,6 +29,8 @@ export type CatalogVariant = {
   series: { key: string; name: string };
   set: { key: string; name: string; releaseDate: string | null };
   printings: Printing[];
+  /** Expansión, serie, número, año, región y variante, para el buscador. */
+  searchText: string;
 };
 
 /** Todo lo que cuenta en los master sets, con las copias registradas. */
@@ -32,8 +40,10 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       printingId: s.printings.id,
       edition: s.cardEditions,
       quantity: s.collectionEntries.quantity,
+      wish: { priority: s.wishes.priority, maxPrice: s.wishes.maxPrice, currency: s.wishes.currency },
       variant: s.variants,
       number: s.cards.number,
+      illustrator: s.cards.illustrator,
       set: s.sets,
       series: s.series,
     })
@@ -44,6 +54,7 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
     .innerJoin(s.sets, eq(s.sets.id, s.cards.setId))
     .innerJoin(s.series, eq(s.series.id, s.sets.seriesId))
     .leftJoin(s.collectionEntries, eq(s.collectionEntries.printingId, s.printings.id))
+    .leftJoin(s.wishes, eq(s.wishes.printingId, s.printings.id))
     .where(
       and(
         eq(s.cards.excluded, false),
@@ -53,15 +64,25 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
     )
     .orderBy(asc(s.sets.releaseDate), asc(s.sets.id), asc(s.cards.id), asc(s.variants.id));
 
+  const images = await listLocalImages();
+  const imagesByCard = new Map<number, Map<string, string | null>>();
+  for (const { edition, set, number } of rows) {
+    const { cardId, language } = edition;
+    const byLanguage = imagesByCard.get(cardId) ?? new Map<string, string | null>();
+    const own = localImageUrl(images, { region: set.region, setCode: set.code, number, language });
+    imagesByCard.set(cardId, byLanguage.set(language, own ?? edition.imageUrl));
+  }
+
   const variants = new Map<number, CatalogVariant>();
   for (const row of rows) {
     let variant = variants.get(row.variant.id);
     if (!variant) {
       const { region } = row.set;
+      const title = variantTitle(row.variant);
       variant = {
         id: row.variant.id,
         cardId: row.variant.cardId,
-        title: variantTitle(row.variant),
+        title,
         number: row.number,
         region,
         series: { key: `${region}.${row.series.code}`, name: displayName(row.series.names) },
@@ -71,6 +92,18 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
           releaseDate: row.set.releaseDate,
         },
         printings: [],
+        searchText: searchText([
+          ...Object.values(row.set.names),
+          row.set.code,
+          ...Object.values(row.series.names),
+          row.series.code,
+          ...numberForms(row.number),
+          row.illustrator,
+          row.set.releaseDate?.slice(0, 4),
+          REGION_LABELS[region],
+          region,
+          title,
+        ]),
       };
       variants.set(row.variant.id, variant);
     }
@@ -78,8 +111,15 @@ export async function loadCatalog(db: Db): Promise<CatalogVariant[]> {
       id: row.printingId,
       language: row.edition.language,
       name: row.edition.name,
-      imageUrl: row.edition.imageUrl,
+      images: imageCandidates(
+        Array.from(imagesByCard.get(row.variant.cardId)!, ([language, imageUrl]) => ({
+          language,
+          imageUrl,
+        })),
+        row.edition.language,
+      ),
       quantity: row.quantity ?? 0,
+      wish: row.wish,
     });
   }
   const byNumber = new Intl.Collator("en", { numeric: true });

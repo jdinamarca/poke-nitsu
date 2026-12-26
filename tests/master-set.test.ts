@@ -232,3 +232,44 @@ describe("filtros en la dirección", () => {
     });
   });
 });
+
+describe("texto de búsqueda", () => {
+  it("incluye expansión, código, número, año, región, variante e idiomas", async () => {
+    await seedAll();
+    const { items } = await view({ set: "international.swsh7" });
+    const normal = items.find((i) => i.variant.title === "Normal")!;
+    for (const word of ["evolving", "skies", "swsh7", "125", "2021", "internacional", "normal", "es", "espanol", "frances"])
+      expect(normal.searchText.split(" ")).toContain(word);
+  });
+
+  it("en todos los idiomas, cada impresión lleva solo su idioma", async () => {
+    await seedAll();
+    const { items } = await view({ masterSet: "all", set: "international.swsh7" });
+    const french = items.find((i) => i.printing.language === "fr")!;
+    expect(french.searchText).toContain("frances");
+    expect(french.searchText).not.toContain("espanol");
+  });
+});
+
+describe("repetidas", () => {
+  it("en cartas distintas suma los idiomas; en todos los idiomas, cada impresión por separado", async () => {
+    await seedAll();
+    await own("swsh7", "en", "normal", 1);
+    await own("swsh7", "es", "normal", 1);
+    await own("base2", "en", "normal", 3);
+    expect(summary((await view({ status: "repeated" })).items)).toEqual([
+      "Jungle Normal en",
+      "Evolving Skies Normal en",
+    ]);
+    expect(summary((await view({ masterSet: "all", status: "repeated" })).items)).toEqual([
+      "Jungle Normal en",
+    ]);
+  });
+
+  it("viaja en la dirección", () => {
+    const all = filterOptions([]);
+    const filters = { ...parseFilters({}, all), status: "repeated" as const };
+    expect(filtersToQuery(filters)).toBe("?estado=repetidas");
+    expect(parseFilters({ estado: "repetidas" }, all).status).toBe("repeated");
+  });
+});

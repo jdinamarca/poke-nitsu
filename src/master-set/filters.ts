@@ -3,13 +3,14 @@ import type { Region } from "@/db/schema";
 import type { CatalogVariant } from "./load";
 
 export type MasterSet = "distinct" | "all";
+export type Status = "owned" | "missing" | "repeated" | "wished";
 export type Filters = {
   masterSet: MasterSet;
   region: Region | null;
   series: string | null;
   set: string | null;
   language: string | null;
-  status: "owned" | "missing" | null;
+  status: Status | null;
 };
 
 export type FilterOptions = {
@@ -27,7 +28,9 @@ const PARAMS = {
   language: "lang",
   status: "estado",
 } as const satisfies Record<keyof Filters, string>;
-const STATUS = { tengo: "owned", faltan: "missing" } as const;
+/** La búsqueda por texto se filtra en el navegador; aquí solo viaja en la dirección. */
+export const SEARCH_PARAM = "q";
+const STATUS = { tengo: "owned", faltan: "missing", repetidas: "repeated", deseos: "wished" } as const;
 
 export const NO_FILTERS = {
   region: null,
@@ -36,6 +39,16 @@ export const NO_FILTERS = {
   language: null,
   status: null,
 } satisfies Omit<Filters, "masterSet">;
+
+/** Las tengo, me faltan, tengo más de una copia (para cambiar) o están en mi lista de deseos. */
+export function hasStatus(
+  item: { owned: boolean; copies: number; wished: boolean },
+  status: Status | null,
+) {
+  if (status === "repeated") return item.copies > 1;
+  if (status === "wished") return item.wished;
+  return !status || item.owned === (status === "owned");
+}
 
 export function filterOptions(catalog: CatalogVariant[]): FilterOptions {
   const series = new Map<string, FilterOptions["series"][number]>();
@@ -119,14 +132,18 @@ export function changeFilters(filters: Filters, change: Partial<Filters>, option
   return consistent({ ...filters, ...change }, options);
 }
 
-export function filtersToQuery(filters: Filters) {
+export function filtersToQuery(filters: Filters, search?: string | null) {
   const params = new URLSearchParams();
   if (filters.masterSet === "all") params.set(PARAMS.masterSet, "all");
   for (const key of ["region", "series", "set", "language"] as const) {
     const value = filters[key];
     if (value) params.set(PARAMS[key], value);
   }
-  if (filters.status) params.set(PARAMS.status, filters.status === "owned" ? "tengo" : "faltan");
+  if (filters.status) {
+    const [word] = Object.entries(STATUS).find(([, status]) => status === filters.status)!;
+    params.set(PARAMS.status, word);
+  }
+  if (search?.trim()) params.set(SEARCH_PARAM, search);
   const query = params.toString();
   return query ? `?${query}` : "";
 }

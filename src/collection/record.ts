@@ -2,6 +2,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import * as s from "@/db/schema";
+import { checkQuantity, writeQuantity } from "./details";
 import { UserError } from "./errors";
 
 const quantitySchema = z.number().int().min(0).max(9999);
@@ -11,19 +12,14 @@ export async function setQuantity(db: Db, printingId: number, quantity: number) 
   if (!quantitySchema.safeParse(quantity).success) {
     throw new UserError("La cantidad debe ser un número entero entre 0 y 9999.");
   }
-  if (quantity === 0) {
-    await db.delete(s.collectionEntries).where(eq(s.collectionEntries.printingId, printingId));
-    return;
-  }
-  const exists = await db.$count(s.printings, eq(s.printings.id, printingId));
-  if (!exists) throw new UserError("Esta versión de la carta ya no existe. Recarga la página.");
-  await db
-    .insert(s.collectionEntries)
-    .values({ printingId, quantity })
-    .onConflictDoUpdate({
-      target: s.collectionEntries.printingId,
-      set: { quantity, updatedAt: new Date() },
-    });
+  await db.transaction(async (tx) => {
+    await checkQuantity(tx, printingId, quantity);
+    if (quantity > 0) {
+      const exists = await tx.$count(s.printings, eq(s.printings.id, printingId));
+      if (!exists) throw new UserError("Esta versión de la carta ya no existe. Recarga la página.");
+    }
+    await writeQuantity(tx, printingId, quantity);
+  });
 }
 
 export async function setCardExcluded(db: Db, cardId: number, excluded: boolean) {

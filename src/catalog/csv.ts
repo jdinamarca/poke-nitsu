@@ -38,6 +38,7 @@ const rowSchema = z
     detail: z.string(),
     misprint: yesNo,
     counts: yesNo,
+    illustrator: z.string().default(""),
   })
   .superRefine((row, context) => {
     for (const code of row.languages) {
@@ -54,6 +55,8 @@ const rowSchema = z
 
 type Row = z.infer<typeof rowSchema>;
 export const CSV_COLUMNS = Object.keys(rowSchema.shape) as (keyof Row)[];
+/** Columnas que un CSV puede omitir: se agregaron después del formato original. */
+const OPTIONAL_COLUMNS: (keyof Row)[] = ["illustrator"];
 
 export class CsvError extends Error {
   constructor(readonly problems: { line: number; message: string }[]) {
@@ -68,7 +71,9 @@ export class CsvError extends Error {
 /** Lee y valida el archivo completo. Las filas se numeran como en una planilla: la 1 es el encabezado. */
 export function parseCatalogCsv(text: string): CatalogCard[] {
   const [header, ...records] = readRecords(text);
-  const missing = CSV_COLUMNS.filter((column) => !header?.includes(column));
+  const missing = CSV_COLUMNS.filter(
+    (column) => !header?.includes(column) && !OPTIONAL_COLUMNS.includes(column),
+  );
   if (missing.length) {
     throw new CsvError([{ line: 1, message: `faltan las columnas ${missing.join(", ")}` }]);
   }
@@ -119,6 +124,12 @@ export function parseCatalogCsv(text: string): CatalogCard[] {
       return;
     }
     existing.variants.push(variant);
+    if (card.illustrator) {
+      if (existing.illustrator && existing.illustrator !== card.illustrator) {
+        problems.push({ line, message: `el ilustrador no coincide con otra fila de ${cardKey}` });
+      }
+      existing.illustrator ??= card.illustrator;
+    }
     for (const edition of card.editions) {
       const same = existing.editions.find((e) => e.language === edition.language);
       if (!same) existing.editions.push(edition);
@@ -154,6 +165,7 @@ function toCard(row: Row): CatalogCard {
       releaseDate: row.release_date || null,
     },
     number: normalizeNumber(row.number),
+    illustrator: row.illustrator.trim() || null,
     editions: row.languages.map((language) => ({
       language,
       name: row.card_name || null,
